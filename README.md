@@ -1,0 +1,104 @@
+# dotfiles
+
+Managed with [GNU Stow](https://www.gnu.org/software/stow/). Each top-level
+directory is a stow package that mirrors the paths it installs into `$HOME`.
+
+```
+dotfiles/
+└── tmux/
+    ├── .tmux.conf                       →  ~/.tmux.conf
+    └── .config/tmux/tokyonight_*.tmux   →  ~/.config/tmux/
+```
+
+## tmux
+
+macOS (Apple Silicon) config with:
+
+- **tmux-sessionx** — fuzzy session/window switcher (`prefix + s`)
+- **tmux-fzf** — fuzzy management menu (`prefix + F`): switch, rename, kill, move, link and swap sessions, windows and panes
+- **tmux-resurrect** + **tmux-continuum** — save/restore sessions, auto-save every 15 min
+- **Tokyo Night** theme
+- **Vim mode** — vi keys in copy mode, `prefix + h/j/k/l` pane navigation
+- **Prefix is `Ctrl-z`** (double-press sends a literal `Ctrl-z` to the shell)
+- **Option + 1..9** window switching (no prefix)
+- Sensible terminal defaults: true colour, clipboard, 50k history, mouse, 1-based indexes
+
+### 1. Install dependencies
+
+```bash
+brew install fzf
+```
+
+Optional extras:
+
+```bash
+brew install zoxide   # then uncomment @sessionx-zoxide-mode in .tmux.conf
+```
+
+> The Tokyo Night theme is vendored from `folke/tokyonight.nvim` as plain tmux
+> config, so there is no Bash 4 dependency and nothing runs through your shell.
+> A Nerd/Powerline font is only needed for the status bar separators
+> (JetBrainsMono Nerd Font is already installed).
+
+### 2. Stow the package
+
+```bash
+cd ~/Developer/dotfiles
+stow -v -t ~ tmux
+```
+
+Remove it later with `stow -D -v -t ~ tmux`.
+
+### 3. Install the plugins
+
+```bash
+git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
+```
+
+Start tmux and press `prefix + I` (capital i) to install the plugins. On a
+brand-new setup you can also run:
+
+```bash
+tmux new-session -d && tmux source-file ~/.tmux.conf
+```
+
+Then reload the config: `tmux source-file ~/.tmux.conf` (or `prefix + r`).
+
+On the first start, continuum may restore the previously saved session. Save a
+snapshot manually with `prefix + Ctrl-s`, restore with `prefix + Ctrl-r`.
+
+### 4. Make Option work as Meta (macOS)
+
+`Option + 1..9` only reaches tmux if the terminal sends it as `Esc` + digit.
+Set this once in your terminal:
+
+| Terminal | Setting |
+| --- | --- |
+| iTerm2 | Settings → Profiles → Keys → **Left Option key: Esc+** |
+| Terminal.app | Settings → Profiles → Keyboard → **Use Option as Meta key** |
+| Ghostty | `macos-option-as-alt = true` |
+| Kitty | `macos_option_as_alt yes` |
+| WezTerm | Left Option works by default; add `send_composed_key_when_left_alt_is_pressed = false` if needed |
+| Alacritty | `option_as_alt = "Both"` |
+| VS Code terminal | `"terminal.integrated.macOptionIsMeta": true` |
+
+### Keys
+
+| Key | Action |
+| --- | --- |
+| `Ctrl-z` | Prefix (leader); press twice to send a literal `Ctrl-z` |
+| `Option + 1..9` / `Option + 0` | Switch to window 1..9 / 10 (no prefix) |
+| `prefix + s` | tmux-sessionx (sessions, windows, projects) |
+| `prefix + F` | tmux-fzf menu (rename/kill/swap sessions, windows, panes) |
+| `prefix + r` | Reload config |
+| `prefix + Ctrl-s` / `Ctrl-r` | Resurrect save / restore |
+| `prefix + h/j/k/l` | Move between panes (vim style) |
+| `prefix + \|` / `-` | Split horizontal / vertical in current directory |
+| `prefix + [` | Enter copy mode (vi keys; `v` select, `y`/`Enter` copy) |
+
+The theme is sourced from `~/.config/tmux/tokyonight_night.tmux`. To switch
+variants, change that line in `.tmux.conf` to one of the vendored files:
+`tokyonight_storm.tmux`, `tokyonight_moon.tmux`, or `tokyonight_day.tmux`.
+If your terminal already has a Tokyo Night background, the theme still paints
+the status bar with its own colours (the vendored files have no transparency
+flag).
