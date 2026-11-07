@@ -87,6 +87,15 @@ Inside tmux the same actions are on `prefix + Ctrl-s` and `prefix + Ctrl-r`.
 Snapshots live in `~/.local/share/tmux/resurrect` (or `~/.tmux/resurrect` if
 that directory already exists).
 
+To start tmux **without attaching** and let continuum restore everything
+detached, run:
+
+```bash
+tmux start-server
+```
+
+Then attach when you're ready with `tmux attach` (or `tmux attach -t work`).
+
 ### 4. Make Option work as Meta (macOS)
 
 `Option + 1..9` only reaches tmux if the terminal sends it as `Esc` + digit.
