@@ -16,7 +16,7 @@ macOS (Apple Silicon) config with:
 
 - **tmux-sessionx** — fuzzy session/window switcher (`prefix + s`)
 - **tmux-fzf** — fuzzy management menu (`prefix + F`): switch, rename, kill, move, link and swap sessions, windows and panes
-- **tmux-resurrect** + **tmux-continuum** — save/restore sessions, auto-save every 15 min
+- **tmux-resurrect** + **tmux-continuum** — save/restore sessions, auto-save every 5 min, auto-restore on start (detached)
 - **Tokyo Night** theme
 - **Vim mode** — vi keys in copy mode, `prefix + h/j/k/l` pane navigation
 - **Prefix is `Ctrl-z`** (double-press sends a literal `Ctrl-z` to the shell)
@@ -66,6 +66,26 @@ Then reload the config: `tmux source-file ~/.tmux.conf` (or `prefix + r`).
 
 On the first start, continuum may restore the previously saved session. Save a
 snapshot manually with `prefix + Ctrl-s`, restore with `prefix + Ctrl-r`.
+
+### Saving & restoring
+
+Continuum saves automatically every 5 minutes and restores on the next tmux
+server start. Restored sessions are created **detached** — tmux starts them
+without attaching a client.
+
+Manual commands (work from inside or outside tmux):
+
+```bash
+# save now
+~/.tmux/plugins/tmux-resurrect/scripts/save.sh
+
+# restore now (creates sessions detached)
+~/.tmux/plugins/tmux-resurrect/scripts/restore.sh
+```
+
+Inside tmux the same actions are on `prefix + Ctrl-s` and `prefix + Ctrl-r`.
+Snapshots live in `~/.local/share/tmux/resurrect` (or `~/.tmux/resurrect` if
+that directory already exists).
 
 ### 4. Make Option work as Meta (macOS)
 
