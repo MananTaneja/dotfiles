@@ -14,7 +14,7 @@ dotfiles/
 
 macOS (Apple Silicon) config with:
 
-- **tmux-sessionx** — fuzzy session/window switcher (`prefix + s`)
+- **tmux-sessionx** — fuzzy session switcher (`prefix + s`)
 - **tmux-fzf** — fuzzy management menu (`prefix + F`): switch, rename, kill, move, link and swap sessions, windows and panes
 - **tmux-resurrect** + **tmux-continuum** — save/restore sessions, auto-save every 5 min, auto-restore on start (detached)
 - **Tokyo Night** theme
@@ -117,7 +117,7 @@ Set this once in your terminal:
 | --- | --- |
 | `Ctrl-z` | Prefix (leader); press twice to send a literal `Ctrl-z` |
 | `Option + 1..9` / `Option + 0` | Switch to window 1..9 / 10 (no prefix) |
-| `prefix + s` | tmux-sessionx (sessions, windows, projects) |
+| `prefix + s` | tmux-sessionx (sessions; `ctrl-w` toggles window view, `ctrl-x` projects) |
 | `prefix + F` | tmux-fzf menu (rename/kill/swap sessions, windows, panes) |
 | `prefix + r` | Reload config |
 | `prefix + Ctrl-s` / `Ctrl-r` | Resurrect save / restore |
