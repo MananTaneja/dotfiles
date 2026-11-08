@@ -5,10 +5,35 @@ directory is a stow package that mirrors the paths it installs into `$HOME`.
 
 ```
 dotfiles/
-└── tmux/
-    ├── .tmux.conf                       →  ~/.tmux.conf
-    └── .config/tmux/tokyonight_*.tmux   →  ~/.config/tmux/
+├── tmux/
+│   ├── .tmux.conf                       →  ~/.tmux.conf
+│   └── .config/tmux/tokyonight_*.tmux   →  ~/.config/tmux/
+└── wezterm/
+    └── .wezterm.lua                     →  ~/.wezterm.lua
 ```
+
+## WezTerm
+
+macOS terminal config (`.wezterm.lua`) with:
+
+- JetBrains Mono (Medium) at 12pt, 120 fps, 3000 lines of scrollback
+- Bottom tab bar with a custom title formatter, hidden when only one tab
+- Natural text editing — `Option + ←/→` jumps by word, `Cmd + ←/→` goes to
+  start/end of line, `Option + Backspace` deletes a word
+- Pane management — `Cmd + d` / `Cmd + h` split horizontally/vertically,
+  `Cmd + w` closes a pane, `Cmd + arrows` move between panes
+- `Ctrl + d` fuzzy-cd into a directory under `~/Developer`
+- `Cmd + k` clears the scrollback, `Cmd + f` searches
+
+### Stow the package
+
+```bash
+cd ~/Developer/dotfiles
+stow -v -t ~ wezterm
+```
+
+Restart WezTerm (or reload its config) to pick up changes. Remove it later with
+`stow -D -v -t ~ wezterm`.
 
 ## tmux
 
