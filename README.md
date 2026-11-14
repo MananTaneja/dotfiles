@@ -17,7 +17,8 @@ dotfiles/
 macOS terminal config (`.wezterm.lua`) with:
 
 - JetBrains Mono (Medium) at 12pt, 120 fps, 3000 lines of scrollback
-- Bottom tab bar with a custom title formatter, hidden when only one tab
+- Minimal top tab bar styled with the same Tokyo Night palette as the tmux
+  theme, hidden when only one tab
 - Natural text editing — `Option + ←/→` jumps by word, `Cmd + ←/→` goes to
   start/end of line, `Option + Backspace` deletes a word
 - Pane management — `Cmd + d` / `Cmd + h` split horizontally/vertically,

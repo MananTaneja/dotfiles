@@ -10,33 +10,36 @@ config.prefer_egl = true
 config.font = wezterm.font("JetBrains Mono", { weight = "Medium" })
 config.font_size = 12
 
--- Tab Bar
-config.use_fancy_tab_bar = false
+-- Tab Bar — top, flat, Tokyo Night (matches ~/.config/tmux/tokyonight_night.tmux)
 config.scrollback_lines = 3000
-config.tab_bar_at_bottom = true
--- config.colors = {
---     tab_bar = {
---         background = '#171717',
---         new_tab = {
---             bg_color = '#171717',
---             fg_color = '#808080'
---         },
---         new_tab_hover = {
---             bg_color = '#3b3052',
---             fg_color = '#909090'
---         }
---     }
-
--- }
+config.use_fancy_tab_bar = false
+config.tab_bar_at_bottom = false
 config.hide_tab_bar_if_only_one_tab = true
+config.show_new_tab_button_in_tab_bar = false
+config.tab_max_width = 28
 
--- config.color_scheme = "Github Dark"
-
--- The filled in variant of the < symbol
--- local SOLID_LEFT_ARROW = wezterm.nerdfonts.pl_right_hard_divider
-
--- The filled in variant of the > symbol
--- local SOLID_RIGHT_ARROW = wezterm.nerdfonts.pl_left_hard_divider
+-- Tab bar palette taken from ~/.config/tmux/tokyonight_night.tmux:
+--   black #000000 · border #3b4261 · blue #7aa2f7
+--   fg_dark #a9b1d6 · fg #c0caf5
+config.colors = {
+	tab_bar = {
+		background = "#000000",
+		active_tab = {
+			bg_color = "#3b4261",
+			fg_color = "#7aa2f7",
+			intensity = "Bold",
+		},
+		inactive_tab = {
+			bg_color = "#000000",
+			fg_color = "#a9b1d6",
+		},
+		inactive_tab_hover = {
+			bg_color = "#1f2335",
+			fg_color = "#c0caf5",
+			italic = true,
+		},
+	},
+}
 
 -- This function returns the suggested title for a tab.
 -- It prefers the title that was set via `tab:set_title()`
@@ -50,69 +53,18 @@ function tab_title(tab_info)
 	end
 	-- Otherwise, use the title from the active pane
 	-- in that tab
-	return tab_info.active_pane.title:match("([^/]+)$")
+	local pane_title = tab_info.active_pane.title or "shell"
+	return pane_title:match("([^/]+)$") or pane_title
 end
 
+-- Minimal tab: " 1 title " with no arrows or per-tab background. The active
+-- and inactive colours come from config.colors.tab_bar above.
 wezterm.on("format-tab-title", function(tab, tabs, panes, config, hover, max_width)
-	local edge_background = "#171717"
-	local background = "#1b1032"
-	local foreground = "#808080"
-
-	if tab.is_active then
-		background = "#2b2042"
-		foreground = "#c0c0c0"
-	elseif hover then
-		background = "#262626"
-		foreground = "#262626"
-	end
-
-	local edge_foreground = background
-
 	local title = tab_title(tab)
-
-	-- ensure that the titles fit in the available space,
-	-- and that we have room for the edges.
-	title = wezterm.truncate_right(title, max_width - 2)
-
+	title = wezterm.truncate_right(title, max_width - 4)
 	return {
 		{
-			Background = {
-				Color = edge_background,
-			},
-		},
-		{
-			Foreground = {
-				Color = edge_foreground,
-			},
-		},
-		{
-			Text = SOLID_LEFT_ARROW,
-		},
-		{
-			Background = {
-				Color = background,
-			},
-		},
-		{
-			Foreground = {
-				Color = foreground,
-			},
-		},
-		{
-			Text = title,
-		},
-		{
-			Background = {
-				Color = edge_background,
-			},
-		},
-		{
-			Foreground = {
-				Color = edge_foreground,
-			},
-		},
-		{
-			Text = SOLID_RIGHT_ARROW,
+			Text = string.format(" %d %s ", tab.tab_index + 1, title),
 		},
 	}
 end)
