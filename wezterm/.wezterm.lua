@@ -8,7 +8,7 @@ config.prefer_egl = true
 
 -- Font
 config.font = wezterm.font("JetBrains Mono", { weight = "Medium" })
-config.font_size = 12
+config.font_size = 16
 
 -- Tab Bar — top, flat, Tokyo Night (matches ~/.config/tmux/tokyonight_night.tmux)
 config.scrollback_lines = 3000
