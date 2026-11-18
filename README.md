@@ -5,6 +5,10 @@ directory is a stow package that mirrors the paths it installs into `$HOME`.
 
 ```
 dotfiles/
+├── opencode/
+│   └── .config/opencode/
+│       ├── cli.json                              →  ~/.config/opencode/cli.json
+│       └── themes/opencode-transparent.json      →  ~/.config/opencode/themes/
 ├── tmux/
 │   ├── .tmux.conf                       →  ~/.tmux.conf
 │   └── .config/tmux/tokyonight_*.tmux   →  ~/.config/tmux/
@@ -35,6 +39,32 @@ stow -v -t ~ wezterm
 
 Restart WezTerm (or reload its config) to pick up changes. Remove it later with
 `stow -D -v -t ~ wezterm`.
+
+## OpenCode
+
+Terminal client settings for [OpenCode](https://opencode.ai), including a
+transparent variant of its default theme:
+
+- `opencode-transparent` is a copy of the built-in `opencode` theme with only
+  `base.background.base` set to `transparent`, so the terminal's background
+  (and WezTerm's 20% transparency) shows through the transcript. Raised
+  surfaces such as dialogs and menus stay solid for readability.
+- `cli.json` selects that theme and keeps the rest of the TUI configuration —
+  diff tree/wrap, hidden sidebar, hidden thinking, tabs, and the Herdr plugin.
+
+Only the config files are stowed. Runtime state such as `node_modules`,
+`service.json`, package manager files, and the Herdr integration stay in
+`~/.config/opencode` and are intentionally not tracked.
+
+### Stow the package
+
+```bash
+cd ~/Developer/dotfiles
+stow -v -t ~ opencode
+```
+
+Restart OpenCode (or run `/themes`) if the theme does not appear immediately.
+Remove it later with `stow -D -v -t ~ opencode`.
 
 ## tmux
 

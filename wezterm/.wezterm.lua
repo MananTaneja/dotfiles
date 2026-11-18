@@ -7,7 +7,7 @@ config.max_fps = 120
 config.prefer_egl = true
 
 -- Font
-config.font = wezterm.font("JetBrains Mono", { weight = "Medium" })
+config.font = wezterm.font("Maple Mono NF", { weight = "Medium" })
 config.font_size = 16
 
 -- Tab Bar — top, flat, Tokyo Night (matches ~/.config/tmux/tokyonight_night.tmux)
@@ -73,6 +73,7 @@ end)
 config.window_decorations = "RESIZE"
 config.initial_rows = 48
 config.initial_cols = 150
+config.window_background_opacity = 0.8
 
 -- Key Bindings
 config.keys = { -- Natural Text Editing
