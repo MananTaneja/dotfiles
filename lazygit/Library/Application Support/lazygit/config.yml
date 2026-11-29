@@ -1,0 +1,59 @@
+customCommands:
+  # 1. Interactive PR creation in the terminal
+  - key: <c-p>
+    context: 'localBranches'
+    description: 'Create PR via GitHub CLI'
+    command: 'gh pr create --head {{.SelectedLocalBranch.Name}}'
+    output: terminal
+
+git:
+  autoFetch: false
+
+gui:
+  disableStartupPopups: true
+  showBottomLine: false
+  colorScheme: dark
+
+  # Tokyo Night (night) — matches ~/.config/tmux/tokyonight_night.tmux
+  theme:
+    activeBorderColor:
+      - '#7aa2f7'
+      - bold
+    inactiveBorderColor:
+      - '#3b4261'
+    searchingActiveBorderColor:
+      - '#e0af68'
+      - bold
+    optionsTextColor:
+      - '#7aa2f7'
+    selectedLineFgColor:
+      - bold
+    selectedLineBgColor:
+      - '#3b4261'
+    inactiveViewSelectedLineBgColor:
+      - '#292e42'
+    cherryPickedCommitFgColor:
+      - '#16161e'
+    cherryPickedCommitBgColor:
+      - '#7aa2f7'
+    markedBaseCommitFgColor:
+      - '#16161e'
+    markedBaseCommitBgColor:
+      - '#e0af68'
+    unstagedChangesColor:
+      - '#f7768e'
+    defaultFgColor:
+      - '#c0caf5'
+    authorColors:
+      'MananTaneja': '#bb9af7'
+      '*': '#a9b1d6'
+    branchColorPatterns:
+      '^main$': '#9ece6a'
+      '^master$': '#9ece6a'
+      '^develop$': '#e0af68'
+      '^release/': '#ff9e64'
+      '^feature/': '#7aa2f7'
+      '^fix/': '#f7768e'
+      '^hotfix/': '#f7768e'
+      '^chore/': '#bb9af7'
+      '^docs/': '#7dcfff'

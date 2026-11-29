@@ -5,10 +5,17 @@ directory is a stow package that mirrors the paths it installs into `$HOME`.
 
 ```
 dotfiles/
+├── lazygit/
+│   └── Library/Application Support/lazygit/
+│       └── config.yml                    →  ~/Library/Application Support/lazygit/config.yml
 ├── opencode/
 │   └── .config/opencode/
 │       ├── cli.json                              →  ~/.config/opencode/cli.json
 │       └── themes/opencode-transparent.json      →  ~/.config/opencode/themes/
+├── revdiff/
+│   └── .config/revdiff/
+│       ├── config                                →  ~/.config/revdiff/config
+│       └── themes/colorblind-dark-transparent    →  ~/.config/revdiff/themes/
 ├── tmux/
 │   ├── .tmux.conf                       →  ~/.tmux.conf
 │   └── .config/tmux/tokyonight_*.tmux   →  ~/.config/tmux/
@@ -66,6 +73,59 @@ stow -v -t ~ opencode
 Restart OpenCode (or run `/themes`) if the theme does not appear immediately.
 Remove it later with `stow -D -v -t ~ opencode`.
 
+## RevDiff
+
+Transparent variant of RevDiff's bundled `colorblind-dark` theme:
+
+- `colorblind-dark-transparent` keeps the same palette and `modus-vivendi`
+  syntax highlighting, but omits the tree-pane, diff-pane, cursor, and status
+  bar backgrounds so the terminal background (and WezTerm's window
+  transparency) shows through. Add/remove/modify line backgrounds stay solid so
+  diffs remain readable.
+- `config` selects the transparent variant as the default theme. RevDiff loads
+  local themes before the embedded gallery, so the variant sits alongside the
+  bundled `colorblind-dark`.
+- Run `revdiff --list-themes` to confirm it is picked up; switch back to the
+  opaque theme with `revdiff --theme colorblind-dark`.
+
+### Stow the package
+
+```bash
+cd ~/Developer/dotfiles
+stow -v -t ~ revdiff
+```
+
+Remove it later with `stow -D -v -t ~ revdiff`.
+
+## Lazygit
+
+Lazygit config themed to match `~/.config/tmux/tokyonight_night.tmux`:
+
+- Focused borders and footer options use the tmux blue (`#7aa2f7`);
+  unfocused borders and the selected-line background use the pane
+  border/selection colour (`#3b4261`)
+- Search borders and the marked rebase base use the prefix-highlight yellow
+  (`#e0af68`); copied commits invert to blue, and unstaged files use Tokyo Night
+  red (`#f7768e`)
+- Default text, author colours, and branch-name colours follow the rest of the
+  Tokyo Night palette (`#c0caf5`, `#a9b1d6`, `#9ece6a`, `#bb9af7`, …)
+
+The existing `customCommands` entry for PR creation with `gh` and the GUI
+settings (`disableStartupPopups`, hidden bottom line) are preserved.
+
+macOS lazygit reads `~/Library/Application Support/lazygit/config.yml`, so this
+package mirrors that path instead of `~/.config`. Runtime files such as
+`state.yml` stay alongside it and are not tracked.
+
+### Stow the package
+
+```bash
+cd ~/Developer/dotfiles
+stow -v -t ~ lazygit
+```
+
+Remove it later with `stow -D -v -t ~ lazygit`.
+
 ## tmux
 
 macOS (Apple Silicon) config with:
@@ -77,6 +137,8 @@ macOS (Apple Silicon) config with:
 - **Vim mode** — vi keys in copy mode, `prefix + h/j/k/l` pane navigation
 - **Prefix is `Ctrl-z`** (double-press sends a literal `Ctrl-z` to the shell)
 - **Option + 1..9** window switching (no prefix)
+- **Extended keys** — apps can tell Shift+Enter, Ctrl+Enter, and similar from
+  plain Enter (e.g. newline vs. submit in OpenCode)
 - Sensible terminal defaults: true colour, clipboard, 50k history, mouse, 1-based indexes
 
 ### 1. Install dependencies
