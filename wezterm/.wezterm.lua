@@ -10,7 +10,7 @@ config.prefer_egl = true
 config.font = wezterm.font("Maple Mono NF", { weight = "Medium" })
 config.font_size = 16
 
--- Tab Bar — top, flat, Tokyo Night (matches ~/.config/tmux/tokyonight_night.tmux)
+-- Tab Bar — top, flat, Vesper
 config.scrollback_lines = 3000
 config.use_fancy_tab_bar = false
 config.tab_bar_at_bottom = false
@@ -18,24 +18,58 @@ config.hide_tab_bar_if_only_one_tab = true
 config.show_new_tab_button_in_tab_bar = false
 config.tab_max_width = 28
 
--- Tab bar palette taken from ~/.config/tmux/tokyonight_night.tmux:
---   black #000000 · border #3b4261 · blue #7aa2f7
---   fg_dark #a9b1d6 · fg #c0caf5
+-- Vesper (not bundled with this WezTerm build, so it's defined inline)
+config.color_schemes = {
+	Vesper = {
+		foreground = "#ffffff",
+		background = "#101010",
+		cursor_bg = "#acb1ab",
+		cursor_border = "#acb1ab",
+		cursor_fg = "#ffffff",
+		selection_bg = "#988049",
+		selection_fg = "#101010",
+		ansi = {
+			"#101010",
+			"#f5a191",
+			"#90b99f",
+			"#e6b99d",
+			"#aca1cf",
+			"#e29eca",
+			"#ea83a5",
+			"#a0a0a0",
+		},
+		brights = {
+			"#7e7e7e",
+			"#ff8080",
+			"#99ffe4",
+			"#ffc799",
+			"#b9aeda",
+			"#ecaad6",
+			"#f591b2",
+			"#ffffff",
+		},
+	},
+}
+config.color_scheme = "Vesper"
+
+-- Tab bar palette tuned to Vesper's near-black base:
+--   background #101010 · surface #1c1c1c · tan #e6b99d
+--   muted #a0a0a0 · fg #ffffff
 config.colors = {
 	tab_bar = {
-		background = "#000000",
+		background = "#101010",
 		active_tab = {
-			bg_color = "#3b4261",
-			fg_color = "#7aa2f7",
+			bg_color = "#1c1c1c",
+			fg_color = "#e6b99d",
 			intensity = "Bold",
 		},
 		inactive_tab = {
-			bg_color = "#000000",
-			fg_color = "#a9b1d6",
+			bg_color = "#101010",
+			fg_color = "#a0a0a0",
 		},
 		inactive_tab_hover = {
-			bg_color = "#1f2335",
-			fg_color = "#c0caf5",
+			bg_color = "#181818",
+			fg_color = "#ffffff",
 			italic = true,
 		},
 	},

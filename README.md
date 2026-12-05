@@ -11,14 +11,14 @@ dotfiles/
 ├── opencode/
 │   └── .config/opencode/
 │       ├── cli.json                              →  ~/.config/opencode/cli.json
-│       └── themes/opencode-transparent.json      →  ~/.config/opencode/themes/
+│       └── themes/*.json                         →  ~/.config/opencode/themes/
 ├── revdiff/
 │   └── .config/revdiff/
 │       ├── config                                →  ~/.config/revdiff/config
-│       └── themes/colorblind-dark-transparent    →  ~/.config/revdiff/themes/
+│       └── themes/*                              →  ~/.config/revdiff/themes/
 ├── tmux/
 │   ├── .tmux.conf                       →  ~/.tmux.conf
-│   └── .config/tmux/tokyonight_*.tmux   →  ~/.config/tmux/
+│   └── .config/tmux/*.tmux             →  ~/.config/tmux/
 └── wezterm/
     └── .wezterm.lua                     →  ~/.wezterm.lua
 ```
@@ -28,8 +28,8 @@ dotfiles/
 macOS terminal config (`.wezterm.lua`) with:
 
 - JetBrains Mono (Medium) at 12pt, 120 fps, 3000 lines of scrollback
-- Minimal top tab bar styled with the same Tokyo Night palette as the tmux
-  theme, hidden when only one tab
+- Minimal top tab bar styled with the same Vesper palette as tmux and
+  lazygit, hidden when only one tab
 - Natural text editing — `Option + ←/→` jumps by word, `Cmd + ←/→` goes to
   start/end of line, `Option + Backspace` deletes a word
 - Pane management — `Cmd + d` / `Cmd + h` split horizontally/vertically,
@@ -49,19 +49,22 @@ Restart WezTerm (or reload its config) to pick up changes. Remove it later with
 
 ## OpenCode
 
-Terminal client settings for [OpenCode](https://opencode.ai), including a
-transparent variant of its default theme:
+Terminal client settings for [OpenCode](https://opencode.ai), including
+transparent variants of the default and Vesper themes:
 
 - `opencode-transparent` is a copy of the built-in `opencode` theme with only
   `base.background.base` set to `transparent`, so the terminal's background
-  (and WezTerm's 20% transparency) shows through the transcript. Raised
+  (and WezTerm's 15% transparency) shows through the transcript. Raised
   surfaces such as dialogs and menus stay solid for readability.
-- `cli.json` selects that theme and keeps the rest of the TUI configuration —
-  diff tree/wrap, hidden sidebar, hidden thinking, tabs, and the Herdr plugin.
+- `vesper-transparent` is the built-in Vesper theme with its dark background
+  set to `transparent`; panels, dialogs, and diff context backgrounds stay
+  solid so text remains readable.
+- `cli.json` selects `vesper-transparent` and keeps the rest of the TUI
+  configuration — diff tree/wrap, hidden sidebar, hidden thinking, and tabs.
 
 Only the config files are stowed. Runtime state such as `node_modules`,
-`service.json`, package manager files, and the Herdr integration stay in
-`~/.config/opencode` and are intentionally not tracked.
+`service.json`, and package manager files stay in `~/.config/opencode` and are
+intentionally not tracked.
 
 ### Stow the package
 
@@ -75,18 +78,22 @@ Remove it later with `stow -D -v -t ~ opencode`.
 
 ## RevDiff
 
-Transparent variant of RevDiff's bundled `colorblind-dark` theme:
+Transparent variants of RevDiff's bundled themes:
 
-- `colorblind-dark-transparent` keeps the same palette and `modus-vivendi`
-  syntax highlighting, but omits the tree-pane, diff-pane, cursor, and status
-  bar backgrounds so the terminal background (and WezTerm's window
-  transparency) shows through. Add/remove/modify line backgrounds stay solid so
-  diffs remain readable.
-- `config` selects the transparent variant as the default theme. RevDiff loads
-  local themes before the embedded gallery, so the variant sits alongside the
-  bundled `colorblind-dark`.
-- Run `revdiff --list-themes` to confirm it is picked up; switch back to the
-  opaque theme with `revdiff --theme colorblind-dark`.
+- `vesper-transparent` follows the terminal Vesper palette: tan borders and
+  accents, peach annotations, mint additions, coral removals, and
+  `rose-pine-moon` syntax highlighting. Tree, diff, cursor, and status-bar
+  backgrounds are omitted so the terminal background (and WezTerm's
+  transparency) shows through; add/remove/modify line backgrounds stay solid
+  for readability.
+- `colorblind-dark-transparent` keeps the original colorblind palette and
+  `modus-vivendi` syntax highlighting with the same transparent treatment.
+- `config` selects `vesper-transparent` as the default theme. RevDiff loads
+  local themes before the embedded gallery, so the variants sit alongside the
+  bundled themes.
+- Run `revdiff --list-themes` to confirm they are picked up; switch back with
+  `revdiff --theme colorblind-dark-transparent` or the opaque
+  `revdiff --theme colorblind-dark`.
 
 ### Stow the package
 
@@ -99,16 +106,16 @@ Remove it later with `stow -D -v -t ~ revdiff`.
 
 ## Lazygit
 
-Lazygit config themed to match `~/.config/tmux/tokyonight_night.tmux`:
+Lazygit config themed to match the Vesper palette used by WezTerm and tmux:
 
-- Focused borders and footer options use the tmux blue (`#7aa2f7`);
-  unfocused borders and the selected-line background use the pane
-  border/selection colour (`#3b4261`)
-- Search borders and the marked rebase base use the prefix-highlight yellow
-  (`#e0af68`); copied commits invert to blue, and unstaged files use Tokyo Night
-  red (`#f7768e`)
-- Default text, author colours, and branch-name colours follow the rest of the
-  Tokyo Night palette (`#c0caf5`, `#a9b1d6`, `#9ece6a`, `#bb9af7`, …)
+- Focused borders, footer options, and copied-commit highlights use Vesper tan
+  (`#e6b99d`); unfocused borders and the selected-line background use the
+  near-black surfaces (`#2a2a2a`, `#1c1c1c`)
+- Search borders and the marked rebase base use Vesper peach (`#f5a191`);
+  unstaged files and fix branches share that red accent
+- Default text is `#ffffff`, authors use lavender (`#aca1cf`), and branch
+  colours follow the rest of the Vesper palette (`#90b99f`, `#ffc799`,
+  `#ff8080`, `#e29eca`, …)
 
 The existing `customCommands` entry for PR creation with `gh` and the GUI
 settings (`disableStartupPopups`, hidden bottom line) are preserved.
@@ -133,7 +140,7 @@ macOS (Apple Silicon) config with:
 - **tmux-sessionx** — fuzzy session switcher (`prefix + s`)
 - **tmux-fzf** — fuzzy management menu (`prefix + F`): switch, rename, kill, move, link and swap sessions, windows and panes
 - **tmux-resurrect** + **tmux-continuum** — save/restore sessions, auto-save every 5 min, auto-restore on start (detached)
-- **Tokyo Night** theme
+- **Vesper** theme (matches WezTerm and lazygit)
 - **Vim mode** — vi keys in copy mode, `prefix + h/j/k/l` pane navigation
 - **Prefix is `Ctrl-z`** (double-press sends a literal `Ctrl-z` to the shell)
 - **Option + 1..9** window switching (no prefix)
@@ -153,10 +160,11 @@ Optional extras:
 brew install zoxide   # then uncomment @sessionx-zoxide-mode in .tmux.conf
 ```
 
-> The Tokyo Night theme is vendored from `folke/tokyonight.nvim` as plain tmux
-> config, so there is no Bash 4 dependency and nothing runs through your shell.
-> A Nerd/Powerline font is only needed for the status bar separators
-> (JetBrainsMono Nerd Font is already installed).
+> The Vesper theme uses the same palette as WezTerm and lazygit. Its layout is
+> adapted from `folke/tokyonight.nvim` as plain tmux config, so there is no
+> Bash 4 dependency and nothing runs through your shell. A Nerd/Powerline font
+> is only needed for the status bar separators (JetBrainsMono Nerd Font is
+> already installed).
 
 ### 2. Stow the package
 
@@ -243,9 +251,8 @@ Set this once in your terminal:
 | `prefix + \|` / `-` | Split horizontal / vertical in current directory |
 | `prefix + [` | Enter copy mode (vi keys; `v` select, `y`/`Enter` copy) |
 
-The theme is sourced from `~/.config/tmux/tokyonight_night.tmux`. To switch
-variants, change that line in `.tmux.conf` to one of the vendored files:
-`tokyonight_storm.tmux`, `tokyonight_moon.tmux`, or `tokyonight_day.tmux`.
-If your terminal already has a Tokyo Night background, the theme still paints
-the status bar with its own colours (the vendored files have no transparency
-flag).
+The theme is sourced from `~/.config/tmux/vesper.tmux`. The older Tokyo Night
+variants are still vendored — swap the `source-file` line for
+`tokyonight_night.tmux`, `tokyonight_storm.tmux`, `tokyonight_moon.tmux`, or
+`tokyonight_day.tmux` if you want to switch back. The theme paints the status
+bar with its own colours, so it stays opaque even when WezTerm is transparent.

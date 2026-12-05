@@ -14,46 +14,46 @@ gui:
   showBottomLine: false
   colorScheme: dark
 
-  # Tokyo Night (night) — matches ~/.config/tmux/tokyonight_night.tmux
+  # Vesper — matches the WezTerm and tmux palette
   theme:
     activeBorderColor:
-      - '#7aa2f7'
+      - '#e6b99d'
       - bold
     inactiveBorderColor:
-      - '#3b4261'
+      - '#2a2a2a'
     searchingActiveBorderColor:
-      - '#e0af68'
+      - '#f5a191'
       - bold
     optionsTextColor:
-      - '#7aa2f7'
+      - '#e6b99d'
     selectedLineFgColor:
       - bold
     selectedLineBgColor:
-      - '#3b4261'
+      - '#2a2a2a'
     inactiveViewSelectedLineBgColor:
-      - '#292e42'
+      - '#1c1c1c'
     cherryPickedCommitFgColor:
-      - '#16161e'
+      - '#101010'
     cherryPickedCommitBgColor:
-      - '#7aa2f7'
+      - '#e6b99d'
     markedBaseCommitFgColor:
-      - '#16161e'
+      - '#101010'
     markedBaseCommitBgColor:
-      - '#e0af68'
+      - '#f5a191'
     unstagedChangesColor:
-      - '#f7768e'
+      - '#f5a191'
     defaultFgColor:
-      - '#c0caf5'
+      - '#ffffff'
     authorColors:
-      'MananTaneja': '#bb9af7'
-      '*': '#a9b1d6'
+      'MananTaneja': '#aca1cf'
+      '*': '#a0a0a0'
     branchColorPatterns:
-      '^main$': '#9ece6a'
-      '^master$': '#9ece6a'
-      '^develop$': '#e0af68'
-      '^release/': '#ff9e64'
-      '^feature/': '#7aa2f7'
-      '^fix/': '#f7768e'
-      '^hotfix/': '#f7768e'
-      '^chore/': '#bb9af7'
-      '^docs/': '#7dcfff'
+      '^main$': '#90b99f'
+      '^master$': '#90b99f'
+      '^develop$': '#e6b99d'
+      '^release/': '#ffc799'
+      '^feature/': '#aca1cf'
+      '^fix/': '#f5a191'
+      '^hotfix/': '#ff8080'
+      '^chore/': '#e29eca'
+      '^docs/': '#b9aeda'

@@ -1,0 +1,26 @@
+# name: vesper-transparent
+# description: Vesper with terminal-default tree, diff, and status backgrounds
+# author: Vesper (raunofreiberg), transparent variant
+#
+# Optional backgrounds omitted on purpose so the terminal shows through:
+#   color-cursor-bg, color-tree-bg, color-diff-bg, color-status-bg
+# Added/removed/modified line backgrounds remain solid for diff readability.
+
+chroma-style = rose-pine-moon
+color-accent = #e6b99d
+color-border = #2a2a2a
+color-normal = #ffffff
+color-muted = #a0a0a0
+color-selected-fg = #e6b99d
+color-selected-bg = #2a2a2a
+color-annotation = #f5a191
+color-cursor-fg = #acb1ab
+color-add-fg = #99ffe4
+color-add-bg = #0d2818
+color-remove-fg = #ff8080
+color-remove-bg = #281a1a
+color-modify-fg = #ffc799
+color-modify-bg = #2a2114
+color-status-fg = #e6b99d
+color-search-fg = #101010
+color-search-bg = #e6b99d
