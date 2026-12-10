@@ -8,11 +8,17 @@ pointer = "▶"
 show_icons = true
 preview = false
 
-# The session's first window runs lazygit (session startup_command), then the
+# Each session's first window runs lazygit (session startup_command), then the
 # configured windows are added in order: revdiff, then a plain shell.
 [[session]]
 name = "job-scraper"
 path = "~/Developer/job-scraper"
+startup_command = "lazygit"
+windows = ["revdiff", "scratch"]
+
+[[session]]
+name = "dotfiles"
+path = "~/Developer/dotfiles"
 startup_command = "lazygit"
 windows = ["revdiff", "scratch"]
 

@@ -156,14 +156,16 @@ stow -v -t ~ sesh
 
 Remove it later with `stow -D -v -t ~ sesh`.
 
-`sesh.toml` defines **Job Scraper** (`~/Developer/job-scraper`), which opens
-three windows on creation:
+`sesh.toml` defines two projects, **Job Scraper** (`~/Developer/job-scraper`)
+and **Dotfiles** (`~/Developer/dotfiles`). Each opens three windows on
+creation:
 
 1. `lazygit`
 2. `revdiff`
 3. an empty shell
 
-Try it outside the popup with `sesh list` and `sesh connect job-scraper`.
+Try it outside the popup with `sesh list`, then `sesh connect job-scraper` or
+`sesh connect dotfiles`.
 
 `prefix + s` opens sesh's built-in picker in a centered 60% × 60% tmux popup.
 It shows only running tmux sessions and the projects configured in
