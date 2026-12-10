@@ -30,10 +30,7 @@ set -g popup-border-style "fg=#{@theme_popup_border},bg=#{@theme_popup_bg}"
 # Prefix indicator: hollow circle normally, filled while the prefix (Ctrl-z)
 # is pressed and tmux is waiting for the next key.
 set -g status-left "#[bg=#{@theme_bg}] #{?client_prefix,#[fg=#{@theme_prefix}]●,#[fg=#{@theme_muted}]○} #[fg=#{@theme_on_accent},bg=#{@theme_fg},bold] #S #[fg=#{@theme_fg},bg=#{@theme_bg},nobold,nounderscore,noitalics]"
-set -g status-right "#[fg=#{@theme_surface},bg=#{@theme_bg},nobold,nounderscore,noitalics]#[fg=#{@theme_fg},bg=#{@theme_surface}] %Y-%m-%d  %I:%M %p #[fg=#{@theme_fg},bg=#{@theme_surface},nobold,nounderscore,noitalics]#[fg=#{@theme_on_accent},bg=#{@theme_fg},bold] #h "
-if-shell '[ "$(tmux show-option -gqv "clock-mode-style")" == "24" ]' {
-  set -g status-right "#[fg=#{@theme_surface},bg=#{@theme_bg},nobold,nounderscore,noitalics]#[fg=#{@theme_fg},bg=#{@theme_surface}] %Y-%m-%d  %H:%M #[fg=#{@theme_fg},bg=#{@theme_surface},nobold,nounderscore,noitalics]#[fg=#{@theme_on_accent},bg=#{@theme_fg},bold] #h "
-}
+set -g status-right "#[fg=#{@theme_fg},bg=#{@theme_bg},nobold,nounderscore,noitalics]#[fg=#{@theme_on_accent},bg=#{@theme_fg},bold] #h "
 
 setw -g window-status-activity-style "underscore,fg=#{@theme_muted},bg=#{@theme_bg}"
 setw -g window-status-separator ""
