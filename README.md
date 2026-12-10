@@ -22,7 +22,8 @@ dotfiles/
 ├── tmux/
 │   ├── .tmux.conf                       →  ~/.tmux.conf
 │   └── .config/tmux/
-│       └── *.tmux                       →  ~/.config/tmux/
+│       ├── theme.tmux                   →  ~/.config/tmux/theme.tmux
+│       └── themes/*.tmux                →  ~/.config/tmux/themes/
 └── wezterm/
     └── .wezterm.lua                     →  ~/.wezterm.lua
 ```
@@ -184,9 +185,11 @@ macOS (Apple Silicon) config with:
 - **sesh** — native session picker in a tmux popup (`prefix + s`)
 - **tmux-fzf** — fuzzy management menu (`prefix + F`): switch, rename, kill, move, link and swap sessions, windows and panes
 - **tmux-resurrect** + **tmux-continuum** — save/restore sessions, auto-save every 5 min, auto-restore on start (detached)
-- **Vesper** theme (matches WezTerm and lazygit)
+- **Vesper** theme by default (palette-based; matches WezTerm and lazygit)
 - **Vim mode** — vi keys in copy mode, `prefix + h/j/k/l` pane navigation
 - **Prefix is `Ctrl-z`** (double-press sends a literal `Ctrl-z` to the shell)
+- **Prefix indicator** — the circle at the bottom left is hollow normally and
+  fills peach while `Ctrl-z` is waiting for the next key
 - **Option + 1..9** window switching (no prefix)
 - **Extended keys** — apps can tell Shift+Enter, Ctrl+Enter, and similar from
   plain Enter (e.g. newline vs. submit in OpenCode)
@@ -202,11 +205,12 @@ Zoxide is no longer required for this setup; the picker intentionally lists
 only running tmux sessions and configured projects. FZF is still used by the
 `prefix + F` tmux-fzf menu, not by the sesh picker.
 
-> The Vesper theme uses the same palette as WezTerm and lazygit. Its layout is
-> adapted from `folke/tokyonight.nvim` as plain tmux config, so there is no
-> Bash 4 dependency and nothing runs through your shell. A Nerd/Powerline font
-> is only needed for the status bar separators (JetBrainsMono Nerd Font is
-> already installed).
+> The Vesper theme uses the same palette as WezTerm and lazygit. The shared
+> layout lives in `theme.tmux`, while `themes/*.tmux` only define palette
+> variables, so switching themes does not duplicate the status bar config.
+> Everything is plain tmux config, so there is no Bash 4 dependency and nothing
+> runs through your shell. A Nerd/Powerline font is only needed for the status
+> bar separators (JetBrainsMono Nerd Font is already installed).
 
 ### 2. Stow the package
 
@@ -293,8 +297,17 @@ Set this once in your terminal:
 | `prefix + \|` / `-` | Split horizontal / vertical in current directory |
 | `prefix + [` | Enter copy mode (vi keys; `v` select, `y`/`Enter` copy) |
 
-The theme is sourced from `~/.config/tmux/vesper.tmux`. The older Tokyo Night
-variants are still vendored — swap the `source-file` line for
-`tokyonight_night.tmux`, `tokyonight_storm.tmux`, `tokyonight_moon.tmux`, or
-`tokyonight_day.tmux` if you want to switch back. The theme paints the status
-bar with its own colours, so it stays opaque even when WezTerm is transparent.
+The shared layout is `~/.config/tmux/theme.tmux`; it reads `@theme_*`
+variables from the active palette in `~/.config/tmux/themes/`. `~/.tmux.conf`
+sources `themes/vesper.tmux` first, then the layout. A palette defines
+`@theme_bg`, `@theme_surface`, `@theme_border`, `@theme_fg`, `@theme_muted`,
+`@theme_on_accent`, `@theme_prefix`, and the `@theme_popup_*` colours.
+
+To switch, change only the palette line in `~/.tmux.conf` to
+`themes/tokyonight_night.tmux`, `themes/tokyonight_storm.tmux`,
+`themes/tokyonight_moon.tmux`, or `themes/tokyonight_day.tmux`, then reload.
+You can also switch a running server immediately with
+`tmux source-file ~/.config/tmux/themes/<name>.tmux`; the layout references
+the variables, so the styles update without re-sourcing it. To add a theme,
+copy a palette file and keep the same variable names. The status bar is painted
+with opaque colours, so it stays solid even when WezTerm is transparent.
