@@ -1,0 +1,24 @@
+#:schema https://github.com/joshmedeski/sesh/raw/main/sesh.schema.json
+
+# Native picker appearance: match the old fzf prompt/pointer and keep source
+# icons visible. The popup size is configured in .tmux.conf.
+[tui]
+prompt = "⚡  "
+pointer = "▶"
+show_icons = true
+preview = false
+
+# The session's first window runs lazygit (session startup_command), then the
+# configured windows are added in order: revdiff, then a plain shell.
+[[session]]
+name = "job-scraper"
+path = "~/Developer/job-scraper"
+startup_command = "lazygit"
+windows = ["revdiff", "scratch"]
+
+[[window]]
+name = "revdiff"
+startup_script = "revdiff"
+
+[[window]]
+name = "scratch"

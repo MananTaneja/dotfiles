@@ -16,9 +16,13 @@ dotfiles/
 │   └── .config/revdiff/
 │       ├── config                                →  ~/.config/revdiff/config
 │       └── themes/*                              →  ~/.config/revdiff/themes/
+├── sesh/
+│   └── .config/sesh/
+│       └── sesh.toml                    →  ~/.config/sesh/sesh.toml
 ├── tmux/
 │   ├── .tmux.conf                       →  ~/.tmux.conf
-│   └── .config/tmux/*.tmux             →  ~/.config/tmux/
+│   └── .config/tmux/
+│       └── *.tmux                       →  ~/.config/tmux/
 └── wezterm/
     └── .wezterm.lua                     →  ~/.wezterm.lua
 ```
@@ -133,11 +137,51 @@ stow -v -t ~ lazygit
 
 Remove it later with `stow -D -v -t ~ lazygit`.
 
+## Sesh
+
+[sesh](https://github.com/joshmedeski/sesh) manages tmux sessions. In tmux it
+is bound to `prefix + s`, and the picker lists only running tmux sessions and
+the projects configured in `sesh.toml`.
+
+The config is a separate stow package:
+
+```bash
+cd ~/Developer/dotfiles
+stow -v -t ~ sesh
+```
+
+Remove it later with `stow -D -v -t ~ sesh`.
+
+`sesh.toml` defines **Job Scraper** (`~/Developer/job-scraper`), which opens
+three windows on creation:
+
+1. `lazygit`
+2. `revdiff`
+3. an empty shell
+
+Try it outside the popup with `sesh list` and `sesh connect job-scraper`.
+
+`prefix + s` opens sesh's built-in picker in a centered 60% × 60% tmux popup.
+It shows only running tmux sessions and the projects configured in
+`sesh.toml`, hides duplicates and the current session, keeps icons on, and has
+no preview pane. Running sessions are listed by most recent attachment, so the
+one you used last is at the top; pressing Enter switches straight to it.
+
+Inside the picker, `ctrl-x` kills a running session after asking for
+confirmation. Configured projects that are not running stay in the list (they
+always show because of `sesh.toml`); `ctrl-x` on one explains that it cannot be
+removed from the picker because it is defined in a file.
+
+The two icons you will normally see are the blue split-pane glyph for a running
+tmux session and the grey gear glyph for a configured project that is not
+running yet. The green pane glyph, cyan folder (zoxide) and yellow tmuxinator
+glyph only appear when those sources are enabled; this setup lists neither.
+
 ## tmux
 
 macOS (Apple Silicon) config with:
 
-- **tmux-sessionx** — fuzzy session switcher (`prefix + s`)
+- **sesh** — native session picker in a tmux popup (`prefix + s`)
 - **tmux-fzf** — fuzzy management menu (`prefix + F`): switch, rename, kill, move, link and swap sessions, windows and panes
 - **tmux-resurrect** + **tmux-continuum** — save/restore sessions, auto-save every 5 min, auto-restore on start (detached)
 - **Vesper** theme (matches WezTerm and lazygit)
@@ -151,14 +195,12 @@ macOS (Apple Silicon) config with:
 ### 1. Install dependencies
 
 ```bash
-brew install fzf
+brew install fzf sesh
 ```
 
-Optional extras:
-
-```bash
-brew install zoxide   # then uncomment @sessionx-zoxide-mode in .tmux.conf
-```
+Zoxide is no longer required for this setup; the picker intentionally lists
+only running tmux sessions and configured projects. FZF is still used by the
+`prefix + F` tmux-fzf menu, not by the sesh picker.
 
 > The Vesper theme uses the same palette as WezTerm and lazygit. Its layout is
 > adapted from `folke/tokyonight.nvim` as plain tmux config, so there is no
@@ -243,7 +285,7 @@ Set this once in your terminal:
 | --- | --- |
 | `Ctrl-z` | Prefix (leader); press twice to send a literal `Ctrl-z` |
 | `Option + 1..9` / `Option + 0` | Switch to window 1..9 / 10 (no prefix) |
-| `prefix + s` | tmux-sessionx (sessions; `ctrl-w` toggles window view, `ctrl-x` projects) |
+| `prefix + s` | sesh picker: running tmux sessions + configured projects (`ctrl-x` kills a running session after confirmation) |
 | `prefix + F` | tmux-fzf menu (rename/kill/swap sessions, windows, panes) |
 | `prefix + r` | Reload config |
 | `prefix + Ctrl-s` / `Ctrl-r` | Resurrect save / restore |
