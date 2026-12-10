@@ -24,8 +24,11 @@ dotfiles/
 │   └── .config/tmux/
 │       ├── theme.tmux                   →  ~/.config/tmux/theme.tmux
 │       └── themes/*.tmux                →  ~/.config/tmux/themes/
-└── wezterm/
-    └── .wezterm.lua                     →  ~/.wezterm.lua
+├── wezterm/
+│   └── .wezterm.lua                     →  ~/.wezterm.lua
+└── zsh/
+    ├── .zprofile                        →  ~/.zprofile
+    └── .zshrc                           →  ~/.zshrc
 ```
 
 ## WezTerm
@@ -311,3 +314,26 @@ You can also switch a running server immediately with
 the variables, so the styles update without re-sourcing it. To add a theme,
 copy a palette file and keep the same variable names. The status bar is painted
 with opaque colours, so it stays solid even when WezTerm is transparent.
+
+## Zsh
+
+Shell startup files for the interactive login shell:
+
+- `.zshrc` — Oh My Zsh with `git`, `zsh-autosuggestions`, and
+  `zsh-syntax-highlighting`, the spaceship prompt, fnm, fzf key bindings,
+  case-insensitive menu completion, editor/Go/Yarn/Homebrew paths, and the
+  `dev`/`lg`/`gmerge`/`brewUp`/`oc` aliases.
+- `.zprofile` — login-shell setup: Homebrew shellenv and the Docker Desktop
+  and `~/.local/bin` PATH entries.
+
+`~/.zsh_history` and `~/.zsh_sessions` are shell runtime state and are
+intentionally not tracked.
+
+### Stow the package
+
+```bash
+cd ~/Developer/dotfiles
+stow -v -t ~ zsh
+```
+
+Remove it later with `stow -D -v -t ~ zsh`.
