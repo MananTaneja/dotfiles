@@ -51,3 +51,6 @@ zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
 
 # AWS CLI v2 user-local install
 export PATH="$HOME/.local/bin:$PATH"
+
+# Hermes project-scoped home (migrated 2026-12-19)
+export HERMES_HOME="$HOME/Developer/hermes/.hermes"
