@@ -41,6 +41,38 @@ source <(fzf --zsh)
 # Set editor 
 export EDITOR="nvim"
 
+# Blocking and unblocking functions
+block_zen() {
+    local policy_dir="/Applications/Zen.app/Contents/Resources/distribution"
+    local policy_file="$policy_dir/policies.json"
+    
+    sudo mkdir -p "$policy_dir"
+    
+    # Build JSON array of *://*.domain/* patterns from ~/.blocked_sites.txt
+    local patterns=""
+    while read -r domain; do
+        [ -z "$domain" ] && continue
+        patterns+="\"*://*.$domain/*\","
+    done < /Users/manan/Developer/site-blocking/blocked-sites.txt
+    patterns="${patterns%,}" # strip trailing comma
+
+    sudo tee "$policy_file" > /dev/null << JSON
+{
+  "policies": {
+    "WebsiteFilter": {
+      "Block": [$patterns]
+    }
+  }
+}
+JSON
+    echo "Zen blocklist updated. Restart Zen (Cmd+Q) to apply."
+}
+
+# Remove the Zen Browser blocklist
+unblock_zen() {
+    sudo rm -f "/Applications/Zen.app/Contents/Resources/distribution/policies.json"
+    echo "Zen blocklist removed. Restart Zen (Cmd+Q) to apply."
+}
 
 # Command autocomplete
 autoload -Uz compinit && compinit
@@ -51,6 +83,3 @@ zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
 
 # AWS CLI v2 user-local install
 export PATH="$HOME/.local/bin:$PATH"
-
-# Hermes project-scoped home (migrated 2026-12-19)
-export HERMES_HOME="$HOME/Developer/hermes/.hermes"
