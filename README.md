@@ -8,6 +8,12 @@ dotfiles/
 ├── lazygit/
 │   └── Library/Application Support/lazygit/
 │       └── config.yml                    →  ~/Library/Application Support/lazygit/config.yml
+├── nvim/
+│   └── .config/nvim/
+│       ├── init.lua                              →  ~/.config/nvim/init.lua
+│       ├── lua/config/*.lua                      →  ~/.config/nvim/lua/config/
+│       ├── templates/*                           →  ~/.config/nvim/templates/
+│       └── nvim-pack-lock.json                   →  ~/.config/nvim/nvim-pack-lock.json
 ├── opencode/
 │   └── .config/opencode/
 │       ├── cli.json                              →  ~/.config/opencode/cli.json
@@ -83,6 +89,61 @@ stow -v -t ~ opencode
 
 Restart OpenCode (or run `/themes`) if the theme does not appear immediately.
 Remove it later with `stow -D -v -t ~ opencode`.
+
+## Neovim
+
+Vanilla Neovim using the built-in `vim.pack` plugin manager (no `lazy.nvim` or
+`LazyVim`). Plugins and pinned revisions live in `nvim-pack-lock.json`;
+plugins are installed under `~/.local/share/nvim/site/pack/core/opt`.
+
+Included plugins:
+
+- **Colorschemes** — Vesper (default, matches WezTerm/tmux), Tokyo Night
+  (`night`), Catppuccin (`mocha`). All render with transparent backgrounds so
+  WezTerm's opacity shows through.
+- **Cursor** — `smear-cursor.nvim`
+- **Git / todos** — `gitsigns.nvim`, `todo-comments.nvim`
+- **Telescope** — `telescope.nvim`, `telescope-fzf-native.nvim`,
+  `plenary.nvim`, keeping the ignore patterns for `node_modules/`,
+  `%.cache/`, `vendor/`, `package%-lock%.json`, and `%.git/`
+- **LSP / completion** — `nvim-lspconfig`, `mason.nvim`,
+  `mason-lspconfig.nvim`, `blink.cmp` (stable v1), `friendly-snippets`.
+  Mason installs `gopls`, `vtsls`, and `marksman`.
+- **Treesitter** — `nvim-treesitter` core setup and parsers only (no
+  textobjects/autotag extras)
+- **Markdown** — `render-markdown.nvim`, `markdown-preview.nvim`
+
+### Colorschemes
+
+Change `local active = "vesper"` in
+`nvim/.config/nvim/lua/config/theme.lua` to `"vesper"`, `"tokyonight"`, or
+`"catppuccin"`. At runtime use `:Theme` (picker) or `:Theme tokyonight`.
+Transparency is reapplied on every `ColorScheme` event.
+
+### Templates
+
+`<leader>it` (Space, `i`, `t`) lists files in `~/.config/nvim/templates/` and
+inserts the chosen template below the cursor. Add new templates to
+`nvim/.config/nvim/templates/`.
+
+### Dependencies and updates
+
+- `:packupdate` — update/install `vim.pack` plugins from the lockfile
+- `:MasonUpdate` / `:MasonInstall <package>` — update the Mason registry/tools
+- `:TSUpdate` — update installed Treesitter parsers
+- `~/.local/share/nvim/mason/bin` is added to `PATH` in `config/options.lua`
+  so `gopls`, `vtsls`, `marksman`, and the `tree-sitter` CLI are found
+- On install/update, `PackChanged` hooks compile `telescope-fzf-native` with
+  `make` and download the `markdown-preview.nvim` binary
+
+### Stow the package
+
+```bash
+cd ~/Developer/dotfiles
+stow -v -t ~ nvim
+```
+
+Remove it later with `stow -D -v -t ~ nvim`.
 
 ## RevDiff
 
