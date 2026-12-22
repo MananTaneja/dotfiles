@@ -85,23 +85,5 @@ end, { desc = "Open Yazi (startup directory)" })
 
 -- Insert a template from ~/.config/nvim/templates/ below the cursor
 map("n", "<leader>it", function()
-  local dir = vim.fn.stdpath("config") .. "/templates/"
-  local files = vim.fn.globpath(dir, "*", false, true)
-  files = vim.tbl_filter(function(f)
-    return vim.fn.filereadable(f) == 1
-  end, files)
-  if #files == 0 then
-    return vim.notify("No templates found in " .. dir, vim.log.levels.WARN)
-  end
-
-  table.sort(files)
-  local names = vim.tbl_map(function(f)
-    return vim.fn.fnamemodify(f, ":t")
-  end, files)
-
-  vim.ui.select(names, { prompt = "Insert template:" }, function(choice)
-    if choice then
-      vim.cmd("read " .. vim.fn.fnameescape(dir .. choice))
-    end
-  end)
+  require("config.templates").insert()
 end, { desc = "Insert template" })
