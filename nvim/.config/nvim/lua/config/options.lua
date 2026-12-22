@@ -25,8 +25,6 @@ opt.smartindent = true
 opt.autoindent = true
 opt.wrap = false
 opt.linebreak = true
-opt.list = true
-opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
 opt.smoothscroll = true
 
 -- Search
