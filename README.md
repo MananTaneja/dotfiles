@@ -106,8 +106,8 @@ Included plugins:
 - **File manager** — `yazi.nvim` (requires the `yazi` CLI, installed via
   Homebrew), opened manually via keymaps rather than as the default directory
   browser
-- **Default startup** — with no file arguments, opens the built-in netrw
-  directory listing for the current directory (no dashboard plugin)
+- **Dashboard** — custom zero-dependency Lua dashboard on startup (no file
+  arguments), implemented in `lua/config/dashboard.lua`
 - **Telescope** — `telescope.nvim`, `telescope-fzf-native.nvim`,
   `plenary.nvim`, keeping the ignore patterns for `node_modules/`,
   `%.cache/`, `vendor/`, `package%-lock%.json`, and `%.git/`
@@ -125,17 +125,13 @@ Change `local active = "vesper"` in
 `"catppuccin"`. At runtime use `:Theme` (picker) or `:Theme tokyonight`.
 Transparency is reapplied on every `ColorScheme` event.
 
-### File manager
+### Dashboard and file manager
 
-- Starting Neovim without file arguments opens the built-in netrw directory
-  listing for the current directory; `nvim .` also uses netrw. No dashboard
-  plugin or extra dependency is installed.
-- netrw defaults: tree listing (`netrw_liststyle = 3`), human-readable sizes
-  (`netrw_sizestyle = "H"`), case-insensitive sort (`netrw_sort_options = "i"`),
-  and vertical previews (`netrw_preview = 1`, `netrw_winsize = 30`). Inside
-  netrw: `i` cycles listing styles, `gh` toggles dotfiles, `s`/`r` sort,
-  `p` previews, `-` goes up.
-- `-` — opens netrw at the current file's directory
+- Starting Neovim without file arguments opens the custom dashboard in
+  `lua/config/dashboard.lua` — pure Lua, no plugin/dependency. Keys:
+  `f` Find File, `g` Find Text, `r` Recent Files, `n` New File, `c` Config,
+  `y` Yazi, `q` Quit. Reopen it anytime with `:Dashboard`.
+- `nvim .` still uses the built-in netrw directory listing (banner hidden)
 - `<leader>-` (Space + `-`) — open Yazi in the current file's directory, or
   Neovim's current working directory when the buffer is unnamed
 - `<leader>e` (Space + `e`) — open Yazi at the directory Neovim was launched

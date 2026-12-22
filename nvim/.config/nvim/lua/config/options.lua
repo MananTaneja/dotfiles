@@ -6,17 +6,7 @@ vim.env.PATH = mason_bin .. ":" .. (vim.env.PATH or "")
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 vim.g.markdown_recommended_style = 0
--- Built-in netrw file browser (no external dependencies):
--- tree layout, human-readable sizes, case-insensitive sorting, and vertical
--- previews. Inside netrw: `i` cycles listing styles, `gh` toggles dotfiles,
--- `s`/`r` sort, `p` previews, `-` goes up.
 vim.g.netrw_banner = 0
-vim.g.netrw_liststyle = 3
-vim.g.netrw_sizestyle = "H"
-vim.g.netrw_sort_options = "i"
-vim.g.netrw_preview = 1
-vim.g.netrw_altv = 1
-vim.g.netrw_winsize = 30
 -- Remember where Neovim was launched for root-directory yazi navigation.
 vim.g.startup_cwd = vim.fn.getcwd()
 
@@ -85,22 +75,3 @@ if vim.fn.executable("rg") == 1 then
   opt.grepprg = "rg --vimgrep"
   opt.grepformat = "%f:%l:%c:%m"
 end
-
--- With no file arguments, show the default netrw directory listing so files
--- and directories are visible on startup without any extra plugin.
-vim.api.nvim_create_autocmd("VimEnter", {
-  group = vim.api.nvim_create_augroup("ConfigNetrwStart", { clear = true }),
-  callback = function()
-    if #vim.api.nvim_list_uis() == 0 then
-      return
-    end
-    if
-      vim.fn.argc() == 0
-      and vim.api.nvim_buf_get_name(0) == ""
-      and vim.bo.buftype == ""
-      and vim.api.nvim_buf_get_lines(0, 0, 1, false)[1] == ""
-    then
-      vim.cmd("edit .")
-    end
-  end,
-})
