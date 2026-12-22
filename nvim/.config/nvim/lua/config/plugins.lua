@@ -100,6 +100,19 @@ require("gitsigns").setup({
   end,
 })
 
+-- Yazi file manager
+-- netrw is disabled, so define the group yazi.nvim clears during setup to
+-- avoid a silent E216 in v:errmsg.
+vim.api.nvim_create_augroup("FileExplorer", { clear = true })
+require("yazi").setup({
+  open_for_directories = true,
+  keymaps = {
+    -- grug-far.nvim and snacks.nvim are not installed.
+    replace_in_directory = false,
+    open_and_pick_window = false,
+  },
+})
+
 -- Todo comments
 require("todo-comments").setup({})
 

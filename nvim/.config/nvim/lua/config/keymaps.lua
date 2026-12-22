@@ -48,6 +48,21 @@ map("n", "<leader>sw", builtin().grep_string, { desc = "Grep Word" })
 map("n", "<leader>sr", builtin().resume, { desc = "Resume Search" })
 map("n", "<leader>st", "<cmd>TodoTelescope<cr>", { desc = "Todo Comments" })
 
+-- Yazi file manager
+local function open_yazi_current_dir()
+  local file = vim.api.nvim_buf_get_name(0)
+  if file ~= "" and vim.uv.fs_stat(file) then
+    require("yazi").yazi()
+  else
+    require("yazi").yazi(nil, vim.fn.getcwd())
+  end
+end
+
+map({ "n", "v" }, "<leader>-", open_yazi_current_dir, { desc = "Open Yazi (current directory)" })
+map("n", "<leader>e", function()
+  require("yazi").yazi(nil, vim.g.startup_cwd or vim.fn.getcwd())
+end, { desc = "Open Yazi (startup directory)" })
+
 -- Insert a template from ~/.config/nvim/templates/ below the cursor
 map("n", "<leader>it", function()
   local dir = vim.fn.stdpath("config") .. "/templates/"

@@ -103,6 +103,8 @@ Included plugins:
   WezTerm's opacity shows through.
 - **Cursor** — `smear-cursor.nvim`
 - **Git / todos** — `gitsigns.nvim`, `todo-comments.nvim`
+- **File manager** — `yazi.nvim` (requires the `yazi` CLI, installed via
+  Homebrew), with `open_for_directories = true` so Yazi replaces netrw
 - **Telescope** — `telescope.nvim`, `telescope-fzf-native.nvim`,
   `plenary.nvim`, keeping the ignore patterns for `node_modules/`,
   `%.cache/`, `vendor/`, `package%-lock%.json`, and `%.git/`
@@ -120,6 +122,14 @@ Change `local active = "vesper"` in
 `"catppuccin"`. At runtime use `:Theme` (picker) or `:Theme tokyonight`.
 Transparency is reapplied on every `ColorScheme` event.
 
+### File manager (Yazi)
+
+- `<leader>-` (Space + `-`) — open Yazi in the current file's directory, or
+  Neovim's current working directory when the buffer is unnamed
+- `<leader>e` (Space + `e`) — open Yazi at the directory Neovim was launched
+  in (captured as `vim.g.startup_cwd` on startup)
+- Opening a directory (e.g. `nvim .`) opens Yazi instead of netrw
+
 ### Templates
 
 `<leader>it` (Space, `i`, `t`) lists files in `~/.config/nvim/templates/` and
@@ -133,6 +143,8 @@ inserts the chosen template below the cursor. Add new templates to
 - `:TSUpdate` — update installed Treesitter parsers
 - `~/.local/share/nvim/mason/bin` is added to `PATH` in `config/options.lua`
   so `gopls`, `vtsls`, `marksman`, and the `tree-sitter` CLI are found
+- `yazi` and `ya` are provided by the Homebrew `yazi` package
+  (`brew install yazi`)
 - On install/update, `PackChanged` hooks compile `telescope-fzf-native` with
   `make` and download the `markdown-preview.nvim` binary
 
