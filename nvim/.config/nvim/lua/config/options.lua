@@ -75,3 +75,22 @@ if vim.fn.executable("rg") == 1 then
   opt.grepprg = "rg --vimgrep"
   opt.grepformat = "%f:%l:%c:%m"
 end
+
+-- With no file arguments, show the default netrw directory listing so files
+-- and directories are visible on startup without any extra plugin.
+vim.api.nvim_create_autocmd("VimEnter", {
+  group = vim.api.nvim_create_augroup("ConfigNetrwStart", { clear = true }),
+  callback = function()
+    if #vim.api.nvim_list_uis() == 0 then
+      return
+    end
+    if
+      vim.fn.argc() == 0
+      and vim.api.nvim_buf_get_name(0) == ""
+      and vim.bo.buftype == ""
+      and vim.api.nvim_buf_get_lines(0, 0, 1, false)[1] == ""
+    then
+      vim.cmd("edit .")
+    end
+  end,
+})

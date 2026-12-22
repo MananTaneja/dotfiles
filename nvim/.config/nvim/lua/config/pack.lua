@@ -54,9 +54,8 @@ vim.pack.add({
   { src = gh("nvim-telescope/telescope.nvim") },
   { src = gh("nvim-telescope/telescope-fzf-native.nvim") },
 
-  -- File manager / dashboard
+  -- File manager
   { src = gh("mikavilpas/yazi.nvim"), version = vim.version.range("*") },
-  { src = gh("folke/snacks.nvim") },
 
   -- LSP / completion
   { src = gh("neovim/nvim-lspconfig") },
