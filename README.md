@@ -26,10 +26,7 @@ dotfiles/
 │   └── .config/sesh/
 │       └── sesh.toml                    →  ~/.config/sesh/sesh.toml
 ├── tmux/
-│   ├── .tmux.conf                       →  ~/.tmux.conf
-│   └── .config/tmux/
-│       ├── theme.tmux                   →  ~/.config/tmux/theme.tmux
-│       └── themes/*.tmux                →  ~/.config/tmux/themes/
+│   └── .tmux.conf                       →  ~/.tmux.conf
 ├── wezterm/
 │   └── .wezterm.lua                     →  ~/.wezterm.lua
 └── zsh/
@@ -293,11 +290,11 @@ macOS (Apple Silicon) config with:
 - **sesh** — native session picker in a tmux popup (`prefix + s`)
 - **tmux-fzf** — fuzzy management menu (`prefix + F`): switch, rename, kill, move, link and swap sessions, windows and panes
 - **tmux-resurrect** + **tmux-continuum** — save/restore sessions, auto-save every 5 min, auto-restore on start (detached)
-- **Vesper** theme by default (palette-based; matches WezTerm and lazygit)
+- **tmux-statusline** — powerline status bar with the Vesper theme (matches WezTerm and lazygit)
 - **Vim mode** — vi keys in copy mode, `prefix + h/j/k/l` pane navigation
 - **Prefix is `Ctrl-z`** (double-press sends a literal `Ctrl-z` to the shell)
-- **Prefix indicator** — the circle at the bottom left is hollow normally and
-  fills peach while `Ctrl-z` is waiting for the next key
+- **Prefix indicator** — the left status segment changes while `Ctrl-z` is
+  waiting for the next key
 - **Option + 1..9** window switching (no prefix)
 - **Extended keys** — apps can tell Shift+Enter, Ctrl+Enter, and similar from
   plain Enter (e.g. newline vs. submit in OpenCode)
@@ -313,12 +310,11 @@ Zoxide is no longer required for this setup; the picker intentionally lists
 only running tmux sessions and configured projects. FZF is still used by the
 `prefix + F` tmux-fzf menu, not by the sesh picker.
 
-> The Vesper theme uses the same palette as WezTerm and lazygit. The shared
-> layout lives in `theme.tmux`, while `themes/*.tmux` only define palette
-> variables, so switching themes does not duplicate the status bar config.
-> Everything is plain tmux config, so there is no Bash 4 dependency and nothing
-> runs through your shell. A Nerd/Powerline font is only needed for the status
-> bar separators (JetBrainsMono Nerd Font is already installed).
+> The statusline comes from the `jazho76/tmux-statusline` plugin using its
+> built-in **Vesper** theme, so it matches WezTerm and lazygit. A Nerd/Powerline
+> font is needed for the status bar separators and icons (JetBrainsMono Nerd
+> Font is already installed). `tmux-continuum` is kept last in the plugin list
+> so its autosave hook is prepended to the statusline's `status-right`.
 
 ### 2. Stow the package
 
@@ -405,20 +401,18 @@ Set this once in your terminal:
 | `prefix + \|` / `-` | Split horizontal / vertical in current directory |
 | `prefix + [` | Enter copy mode (vi keys; `v` select, `y`/`Enter` copy) |
 
-The shared layout is `~/.config/tmux/theme.tmux`; it reads `@theme_*`
-variables from the active palette in `~/.config/tmux/themes/`. `~/.tmux.conf`
-sources `themes/vesper.tmux` first, then the layout. A palette defines
-`@theme_bg`, `@theme_surface`, `@theme_border`, `@theme_fg`, `@theme_muted`,
-`@theme_on_accent`, `@theme_prefix`, and the `@theme_popup_*` colours.
+The status bar, window list, pane borders and popups are configured by the
+[`tmux-statusline`](https://github.com/jazho76/tmux-statusline) plugin. The
+active palette is set in `~/.tmux.conf`:
 
-To switch, change only the palette line in `~/.tmux.conf` to
-`themes/tokyonight_night.tmux`, `themes/tokyonight_storm.tmux`,
-`themes/tokyonight_moon.tmux`, or `themes/tokyonight_day.tmux`, then reload.
-You can also switch a running server immediately with
-`tmux source-file ~/.config/tmux/themes/<name>.tmux`; the layout references
-the variables, so the styles update without re-sourcing it. To add a theme,
-copy a palette file and keep the same variable names. The status bar is painted
-with opaque colours, so it stays solid even when WezTerm is transparent.
+```tmux
+set -g @statusline-theme 'vesper'
+```
+
+To switch themes, change that value (or run `prefix + :` and enter
+`statusline-theme` to pick one interactively with live preview), then reload.
+The plugin ships themes such as `tokyonight`, `gruvbox`, `catppuccin`,
+`rosepine` and `dracula`.
 
 ## Zsh
 

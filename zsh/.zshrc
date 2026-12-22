@@ -14,6 +14,10 @@ export GOPATH="$HOME/go"
 export PATH=$PATH:$GOPATH/bin
 
 # Spaceship prompt
+# Disable async prompt rendering: starting several restored tmux panes at once
+# spawns enough async zsh/cat workers to hit macOS's per-user process limit,
+# which aborts tmux-resurrect restore and leaves its "Restoring..." spinner orphaned.
+export SPACESHIP_PROMPT_ASYNC=false
 source "/opt/homebrew/opt/spaceship/spaceship.zsh"
 
 # fnm
