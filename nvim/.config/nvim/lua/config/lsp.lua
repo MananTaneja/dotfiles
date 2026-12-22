@@ -83,6 +83,7 @@ vim.diagnostic.config({
 })
 
 -- LSP keymaps
+local pickers = require("config.pickers")
 vim.api.nvim_create_autocmd("LspAttach", {
   group = vim.api.nvim_create_augroup("ConfigLspAttach", { clear = true }),
   callback = function(ev)
@@ -96,6 +97,24 @@ vim.api.nvim_create_autocmd("LspAttach", {
     lsp_map("n", "gI", vim.lsp.buf.implementation, "Goto Implementation")
     lsp_map("n", "gy", vim.lsp.buf.type_definition, "Goto Type Definition")
     lsp_map("n", "K", vim.lsp.buf.hover, "Hover")
+
+    -- Telescope LSP pickers
+    lsp_map("n", "<leader>grr", function()
+      pickers.telescope("lsp_references")
+    end, "References")
+    lsp_map("n", "<leader>gri", function()
+      pickers.telescope("lsp_implementations")
+    end, "Implementations")
+    lsp_map("n", "<leader>grt", function()
+      pickers.telescope("lsp_type_definitions")
+    end, "Type Definitions")
+    lsp_map("n", "<leader>grd", function()
+      pickers.telescope("lsp_definitions")
+    end, "Definitions")
+    lsp_map("n", "<leader>grD", vim.lsp.buf.declaration, "Declaration")
+
+    lsp_map("n", "<leader>grn", vim.lsp.buf.rename, "Rename")
+    lsp_map({ "n", "x" }, "<leader>gra", vim.lsp.buf.code_action, "Code Action")
     lsp_map({ "n", "x" }, "<leader>ca", vim.lsp.buf.code_action, "Code Action")
     lsp_map("n", "<leader>cr", vim.lsp.buf.rename, "Rename")
     lsp_map("n", "<leader>cf", function()

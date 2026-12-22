@@ -1,3 +1,4 @@
+local pickers = require("config.pickers")
 local map = vim.keymap.set
 
 -- Better up/down for wrapped lines
@@ -41,6 +42,15 @@ map("n", "<leader>fr", builtin().oldfiles, { desc = "Recent Files" })
 map("n", "<leader>fc", function()
   builtin().find_files({ cwd = vim.fn.stdpath("config") })
 end, { desc = "Find Config File" })
+map("n", "<leader>gs", function()
+  pickers.telescope("git_status")
+end, { desc = "Git Status" })
+map("n", "<leader>fs", function()
+  pickers.telescope("lsp_document_symbols")
+end, { desc = "Document Symbols" })
+map("n", "<leader>fS", function()
+  pickers.telescope("lsp_dynamic_workspace_symbols")
+end, { desc = "Workspace Symbols" })
 map("n", "<leader>sd", builtin().diagnostics, { desc = "Diagnostics" })
 map("n", "<leader>sh", builtin().help_tags, { desc = "Help Pages" })
 map("n", "<leader>sk", builtin().keymaps, { desc = "Key Maps" })

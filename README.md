@@ -138,6 +138,24 @@ Transparency is reapplied on every `ColorScheme` event.
   in (captured as `vim.g.startup_cwd` on startup)
 - Yazi does not replace netrw or open automatically for directories
 
+### Telescope and LSP keymaps
+
+- `<leader>gs` — git status changes with a right-side diff preview
+- `<leader>fs` — document symbols for the current buffer
+- `<leader>fS` — workspace/project symbols
+- `<leader>grr` — references
+- `<leader>gri` — implementations
+- `<leader>grt` — type definitions
+- `<leader>grd` — definitions
+- `<leader>grD` — declaration
+- `<leader>grn` — rename symbol
+- `<leader>gra` — code actions
+- `<leader>ca` / `<leader>cr` — code actions / rename (existing aliases)
+- `<leader>cf` — format via LSP
+
+All Telescope LSP/git pickers use a horizontal layout with preview on the
+right.
+
 ### Templates
 
 `<leader>it` (Space, `i`, `t`) lists files in `~/.config/nvim/templates/` and
