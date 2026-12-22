@@ -143,18 +143,22 @@ Transparency is reapplied on every `ColorScheme` event.
 - `<leader>gs` — git status changes with a right-side diff preview
 - `<leader>fs` — document symbols for the current buffer
 - `<leader>fS` — workspace/project symbols
-- `<leader>grr` — references
-- `<leader>gri` — implementations
-- `<leader>grt` — type definitions
-- `<leader>grd` — definitions
-- `<leader>grD` — declaration
-- `<leader>grn` — rename symbol
-- `<leader>gra` — code actions
+- `grr` / `<leader>grr` — references (LSP workspace/project-wide)
+- `gri` / `<leader>gri` — implementations
+- `grt` / `<leader>grt` — type definitions
+- `grd` / `<leader>grd` — definitions
+- `grD` / `<leader>grD` — declaration
+- `grn` / `<leader>grn` — rename symbol
+- `gra` / `<leader>gra` — code actions
+- `gd` — definition, `gI` — implementation, `gy` — type definition
+  (all Telescope; native declaration remains on `gD`)
 - `<leader>ca` / `<leader>cr` — code actions / rename (existing aliases)
 - `<leader>cf` — format via LSP
+- `<leader>q` — toggle quickfix window
 
 All Telescope LSP/git pickers use a horizontal layout with preview on the
-right.
+right. LSP references/symbols search the project/workspace indexed by the
+language server (not just the current file).
 
 ### Templates
 
