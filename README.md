@@ -109,8 +109,8 @@ Included plugins:
   `plenary.nvim`, keeping the ignore patterns for `node_modules/`,
   `%.cache/`, `vendor/`, `package%-lock%.json`, and `%.git/`
 - **LSP / completion** — `nvim-lspconfig`, `mason.nvim`,
-  `mason-lspconfig.nvim`, `blink.cmp` (stable v1), `friendly-snippets`.
-  Mason installs `gopls`, `vtsls`, and `marksman`.
+  `mason-lspconfig.nvim`, `blink.cmp` (stable v1, manual popup only via
+  `<C-Space>`, no snippets). Mason installs `gopls`, `vtsls`, and `marksman`.
 - **Treesitter** — `nvim-treesitter` core setup and parsers only (no
   textobjects/autotag extras)
 - **Markdown** — `render-markdown.nvim`, `markdown-preview.nvim`

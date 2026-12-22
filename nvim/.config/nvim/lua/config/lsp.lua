@@ -58,18 +58,36 @@ vim.lsp.config("vtsls", {
 
 vim.lsp.enable({ "gopls", "vtsls", "marksman" })
 
--- Blink completion
+-- Blink completion (manual popup only; no snippets)
 require("blink.cmp").setup({
-  keymap = { preset = "default" },
+  keymap = {
+    preset = "default",
+    ["<Tab>"] = { "select_and_accept", "fallback" },
+    ["<S-Tab>"] = { "select_prev", "fallback" },
+    ["<CR>"] = false,
+  },
   appearance = { nerd_font_variant = "mono" },
   completion = {
+    menu = {
+      auto_show = false,
+    },
+    trigger = {
+      show_on_keyword = false,
+      show_on_trigger_character = false,
+      show_on_insert = false,
+      show_on_backspace = false,
+      show_on_backspace_in_keyword = false,
+      show_on_backspace_after_accept = false,
+      show_on_backspace_after_insert_enter = false,
+      show_on_accept_on_trigger_character = false,
+      show_on_insert_on_trigger_character = false,
+    },
     documentation = {
       auto_show = true,
       auto_show_delay_ms = 200,
     },
   },
-  sources = { default = { "lsp", "path", "snippets", "buffer" } },
-  snippets = { preset = "default" },
+  sources = { default = { "lsp", "path", "buffer" } },
 })
 
 -- Diagnostics
