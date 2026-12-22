@@ -21,6 +21,10 @@ map("n", "<S-h>", "<cmd>bprevious<cr>", { desc = "Prev Buffer" })
 map("n", "<S-l>", "<cmd>bnext<cr>", { desc = "Next Buffer" })
 map("n", "<leader>bd", "<cmd>bdelete<cr>", { desc = "Delete Buffer" })
 
+-- Built-in netrw browser at the current file's directory (inside netrw, `-`
+-- remains the buffer-local "go up directory" mapping)
+map("n", "-", "<cmd>Explore<CR>", { desc = "Open netrw (current directory)" })
+
 -- Clear search
 map("n", "<Esc>", "<cmd>nohlsearch<cr>", { desc = "Clear hlsearch" })
 

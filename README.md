@@ -130,6 +130,12 @@ Transparency is reapplied on every `ColorScheme` event.
 - Starting Neovim without file arguments opens the built-in netrw directory
   listing for the current directory; `nvim .` also uses netrw. No dashboard
   plugin or extra dependency is installed.
+- netrw defaults: tree listing (`netrw_liststyle = 3`), human-readable sizes
+  (`netrw_sizestyle = "H"`), case-insensitive sort (`netrw_sort_options = "i"`),
+  and vertical previews (`netrw_preview = 1`, `netrw_winsize = 30`). Inside
+  netrw: `i` cycles listing styles, `gh` toggles dotfiles, `s`/`r` sort,
+  `p` previews, `-` goes up.
+- `-` — opens netrw at the current file's directory
 - `<leader>-` (Space + `-`) — open Yazi in the current file's directory, or
   Neovim's current working directory when the buffer is unnamed
 - `<leader>e` (Space + `e`) — open Yazi at the directory Neovim was launched

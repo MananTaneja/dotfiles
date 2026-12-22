@@ -6,7 +6,17 @@ vim.env.PATH = mason_bin .. ":" .. (vim.env.PATH or "")
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 vim.g.markdown_recommended_style = 0
+-- Built-in netrw file browser (no external dependencies):
+-- tree layout, human-readable sizes, case-insensitive sorting, and vertical
+-- previews. Inside netrw: `i` cycles listing styles, `gh` toggles dotfiles,
+-- `s`/`r` sort, `p` previews, `-` goes up.
 vim.g.netrw_banner = 0
+vim.g.netrw_liststyle = 3
+vim.g.netrw_sizestyle = "H"
+vim.g.netrw_sort_options = "i"
+vim.g.netrw_preview = 1
+vim.g.netrw_altv = 1
+vim.g.netrw_winsize = 30
 -- Remember where Neovim was launched for root-directory yazi navigation.
 vim.g.startup_cwd = vim.fn.getcwd()
 
