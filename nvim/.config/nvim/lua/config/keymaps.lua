@@ -28,6 +28,16 @@ map("n", "<Esc>", "<cmd>nohlsearch<cr>", { desc = "Clear hlsearch" })
 -- Save
 map({ "i", "x", "n", "s" }, "<C-s>", "<cmd>w<cr><esc>", { desc = "Save File" })
 
+-- Toggle quickfix window
+map("n", "<leader>q", function()
+  local winid = vim.fn.getqflist({ winid = 0 }).winid
+  if winid ~= 0 and vim.api.nvim_win_is_valid(winid) then
+    vim.cmd("cclose")
+  else
+    vim.cmd("copen")
+  end
+end, { desc = "Toggle Quickfix" })
+
 -- Telescope
 local builtin = function()
   return require("telescope.builtin")
