@@ -104,7 +104,10 @@ Included plugins:
 - **Cursor** — `smear-cursor.nvim`
 - **Git / todos** — `gitsigns.nvim`, `todo-comments.nvim`
 - **File manager** — `yazi.nvim` (requires the `yazi` CLI, installed via
-  Homebrew), with `open_for_directories = true` so Yazi replaces netrw
+  Homebrew), opened manually via keymaps rather than as the default directory
+  browser
+- **Dashboard** — `snacks.nvim` dashboard on startup (no file arguments), with
+  Telescope-powered File/Text/Recent/Config actions
 - **Telescope** — `telescope.nvim`, `telescope-fzf-native.nvim`,
   `plenary.nvim`, keeping the ignore patterns for `node_modules/`,
   `%.cache/`, `vendor/`, `package%-lock%.json`, and `%.git/`
@@ -122,13 +125,17 @@ Change `local active = "vesper"` in
 `"catppuccin"`. At runtime use `:Theme` (picker) or `:Theme tokyonight`.
 Transparency is reapplied on every `ColorScheme` event.
 
-### File manager (Yazi)
+### Dashboard and file manager
 
+- Starting Neovim without file arguments shows the Snacks dashboard with
+  `f` Find File, `n` New File, `g` Find Text, `r` Recent Files, `c` Config, and
+  `q` Quit
 - `<leader>-` (Space + `-`) — open Yazi in the current file's directory, or
   Neovim's current working directory when the buffer is unnamed
 - `<leader>e` (Space + `e`) — open Yazi at the directory Neovim was launched
   in (captured as `vim.g.startup_cwd` on startup)
-- Opening a directory (e.g. `nvim .`) opens Yazi instead of netrw
+- Yazi does not replace netrw or open automatically for directories; `nvim .`
+  still uses netrw
 
 ### Templates
 

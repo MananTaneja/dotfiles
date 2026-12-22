@@ -100,16 +100,50 @@ require("gitsigns").setup({
   end,
 })
 
--- Yazi file manager
--- netrw is disabled, so define the group yazi.nvim clears during setup to
--- avoid a silent E216 in v:errmsg.
-vim.api.nvim_create_augroup("FileExplorer", { clear = true })
+-- Yazi file manager (opened manually via keymaps, not for directories)
 require("yazi").setup({
-  open_for_directories = true,
+  open_for_directories = false,
   keymaps = {
-    -- grug-far.nvim and snacks.nvim are not installed.
+    -- grug-far.nvim is not installed.
     replace_in_directory = false,
     open_and_pick_window = false,
+  },
+})
+
+-- Startup dashboard, using Telescope for its picker actions
+require("snacks").setup({
+  dashboard = {
+    preset = {
+      pick = function(cmd, opts)
+        local builtins = require("telescope.builtin")
+        local name = ({ files = "find_files", live_grep = "live_grep", oldfiles = "oldfiles" })[cmd] or cmd
+        return builtins[name](opts)
+      end,
+      header = [[
+██╗      █████╗ ███████╗██╗   ██╗██╗   ██╗██╗███╗   ███╗
+██║     ██╔══██╗╚══███╔╝╚██╗ ██╔╝██║   ██║██║████╗ ████║
+██║     ███████║  ███╔╝  ╚████╔╝ ██║   ██║██║██╔████╔██║
+██║     ██╔══██║ ███╔╝    ╚██╔╝  ╚██╗ ██╔╝██║██║╚██╔╝██║
+███████╗██║  ██║███████╗   ██║    ╚████╔╝ ██║██║ ╚═╝ ██║
+╚══════╝╚═╝  ╚═╝╚══════╝   ╚═╝     ╚═══╝  ╚═╝╚═╝     ╚═╝]],
+      keys = {
+        { icon = " ", key = "f", desc = "Find File", action = ":lua Snacks.dashboard.pick('files')" },
+        { icon = " ", key = "n", desc = "New File", action = ":ene | startinsert" },
+        { icon = " ", key = "g", desc = "Find Text", action = ":lua Snacks.dashboard.pick('live_grep')" },
+        { icon = " ", key = "r", desc = "Recent Files", action = ":lua Snacks.dashboard.pick('oldfiles')" },
+        {
+          icon = " ",
+          key = "c",
+          desc = "Config",
+          action = ":lua Snacks.dashboard.pick('files', {cwd = vim.fn.stdpath('config')})",
+        },
+        { icon = " ", key = "q", desc = "Quit", action = ":qa" },
+      },
+    },
+    sections = {
+      { section = "header" },
+      { section = "keys", gap = 1, padding = 1 },
+    },
   },
 })
 
