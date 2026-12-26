@@ -31,6 +31,21 @@ export PATH="$HOME/.yarn/bin:$HOME/.config/yarn/global/node_modules/.bin:$PATH"
 alias dev="cd ~/Developer"
 alias lg="lazygit"
 
+# Bare `tmux` attaches to an existing session if one exists, otherwise starts
+# a new session (tmux-continuum restores the last snapshot on server start).
+# Arguments pass through unchanged, e.g. `tmux ls`, `tmux kill-server`.
+tmux() {
+    if [ $# -eq 0 ] && [ -z "$TMUX" ]; then
+        if command tmux list-sessions >/dev/null 2>&1; then
+            command tmux attach-session
+        else
+            command tmux new-session
+        fi
+    else
+        command tmux "$@"
+    fi
+}
+
 # github
 alias gmerge="gh pr merge --delete-branch --merge"
 
