@@ -27,6 +27,16 @@ opt.wrap = false
 opt.linebreak = true
 opt.smoothscroll = true
 
+-- Wrap Markdown and plain-text buffers.
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("ConfigMarkdownWrap", { clear = true }),
+  pattern = { "markdown", "text" },
+  callback = function()
+    vim.opt_local.wrap = true
+    vim.opt_local.linebreak = true
+  end,
+})
+
 -- Search
 opt.ignorecase = true
 opt.smartcase = true
