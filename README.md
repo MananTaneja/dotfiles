@@ -125,9 +125,11 @@ Transparency is reapplied on every `ColorScheme` event.
 ### Dashboard and file manager
 
 - Starting Neovim without file arguments opens the custom dashboard in
-  `lua/config/dashboard.lua` — pure Lua, no plugin/dependency. Keys:
-  `f` Find File, `g` Find Text, `r` Recent Files, `n` New File, `c` Config,
-  `y` Yazi, `q` Quit. Reopen it anytime with `:Dashboard`.
+  `lua/config/dashboard.lua` — pure Lua, no plugin/dependency. It lists your
+  common Telescope/Yazi keymaps (`<leader>ff` Find Files, `<leader>fg` Live
+  Grep, `<leader>fb` Buffers, `<leader>fr` Recent Files, `<leader>fc` Config,
+  `<leader>e` Yazi, `<leader>q` Toggle Quickfix), and those same keymaps work
+  on the dashboard. Reopen it anytime with `:Dashboard`.
 - `nvim .` still uses the built-in netrw directory listing (banner hidden)
 - `<leader>-` (Space + `-`) — open Yazi in the current file's directory, or
   Neovim's current working directory when the buffer is unnamed

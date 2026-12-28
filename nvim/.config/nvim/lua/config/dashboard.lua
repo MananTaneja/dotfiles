@@ -17,40 +17,40 @@ local function telescope_builtin(name, opts)
   end
 end
 
+local function toggle_quickfix()
+  local winid = vim.fn.getqflist({ winid = 0 }).winid
+  if winid ~= 0 and vim.api.nvim_win_is_valid(winid) then
+    vim.cmd("cclose")
+  else
+    vim.cmd("copen")
+  end
+end
+
 local items = {
-  { key = "f", icon = " ", desc = "Find File", action = telescope_builtin("find_files") },
-  { key = "g", icon = " ", desc = "Find Text", action = telescope_builtin("live_grep") },
-  { key = "r", icon = " ", desc = "Recent Files", action = telescope_builtin("oldfiles") },
+  { key = "<leader>ff", icon = " ", desc = "Find Files", action = telescope_builtin("find_files") },
+  { key = "<leader>fg", icon = " ", desc = "Live Grep", action = telescope_builtin("live_grep") },
+  { key = "<leader>fb", icon = " ", desc = "Buffers", action = telescope_builtin("buffers") },
   {
-    key = "n",
-    icon = " ",
-    desc = "New File",
-    action = function()
-      vim.cmd("enew | startinsert")
-    end,
+    key = "<leader>fr",
+    icon = " ",
+    desc = "Recent Files",
+    action = telescope_builtin("oldfiles", { only_cwd = true }),
   },
   {
-    key = "c",
+    key = "<leader>fc",
     icon = " ",
     desc = "Config",
     action = telescope_builtin("find_files", { cwd = vim.fn.stdpath("config") }),
   },
   {
-    key = "y",
+    key = "<leader>e",
     icon = " ",
     desc = "Yazi",
     action = function()
       require("yazi").yazi(nil, vim.g.startup_cwd or vim.fn.getcwd())
     end,
   },
-  {
-    key = "q",
-    icon = " ",
-    desc = "Quit",
-    action = function()
-      vim.cmd("qa")
-    end,
-  },
+  { key = "<leader>q", icon = " ", desc = "Toggle Quickfix", action = toggle_quickfix },
 }
 
 local function setup_highlights()
