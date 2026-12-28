@@ -174,20 +174,31 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
--- Rendering markdown
+-- In-buffer Markdown rendering: headings, code blocks, checkboxes, bullets,
+-- tables, quotes, callouts, links, and horizontal rules.
 require("render-markdown").setup({
-  code = { sign = false, width = "block", right_pad = 1 },
-  heading = { sign = false, icons = {} },
-  checkbox = { enabled = false },
+  code = { sign = true, width = "block", right_pad = 1 },
+  heading = { sign = true, width = "full" },
+  checkbox = { enabled = true },
 })
 
 -- Markdown preview
 vim.g.mkdp_filetypes = { "markdown" }
+local function toggle_markdown_preview()
+  -- Stop only once the preview server is up and a browser client is connected;
+  -- MarkdownPreviewStop blocks on an rpcrequest that can hang Neovim if the
+  -- server has not finished initializing yet.
+  if vim.g.mkdp_clients_active == 1 then
+    vim.cmd("MarkdownPreviewStop")
+  else
+    vim.cmd("MarkdownPreview")
+  end
+end
 vim.api.nvim_create_autocmd("FileType", {
   group = vim.api.nvim_create_augroup("ConfigMarkdownMaps", { clear = true }),
   pattern = "markdown",
   callback = function(ev)
-    vim.keymap.set("n", "<leader>cp", "<cmd>MarkdownPreviewToggle<cr>", {
+    vim.keymap.set("n", "<leader>cp", toggle_markdown_preview, {
       buffer = ev.buf,
       desc = "Markdown Preview",
     })

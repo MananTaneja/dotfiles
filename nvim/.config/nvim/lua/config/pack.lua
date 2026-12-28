@@ -18,8 +18,7 @@ local function on_pack_changed(ev)
       )
     end
   elseif name == "markdown-preview.nvim" then
-    local pkg = vim.json.decode(table.concat(vim.fn.readfile(ev.data.path .. "/package.json"), "\n"))
-    local result = vim.system({ "bash", "./install.sh", "v" .. pkg.version }, {
+    local result = vim.system({ "./install.sh" }, {
       cwd = ev.data.path .. "/app",
     }):wait()
     if result.code ~= 0 then
@@ -66,5 +65,5 @@ vim.pack.add({
   -- Treesitter / markdown
   { src = gh("nvim-treesitter/nvim-treesitter") },
   { src = gh("MeanderingProgrammer/render-markdown.nvim") },
-  { src = gh("iamcco/markdown-preview.nvim") },
+  { src = gh("sammaji/markdown-preview.nvim") },
 }, { confirm = false })
