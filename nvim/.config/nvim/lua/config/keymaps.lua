@@ -90,3 +90,12 @@ end, { desc = "Open Yazi (startup directory)" })
 map("n", "<leader>it", function()
   require("config.templates").insert()
 end, { desc = "Insert template" })
+
+-- Insert a snippet at the cursor
+map("n", "<leader>is", function()
+  require("config.snippets").pick()
+end, { desc = "Insert Snippet" })
+
+vim.api.nvim_create_user_command("Snippets", function()
+  require("config.snippets").pick()
+end, { desc = "Insert Snippet" })

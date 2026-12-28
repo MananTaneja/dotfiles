@@ -165,6 +165,13 @@ language server (not just the current file).
 inserts the chosen template below the cursor. Add new templates to
 `nvim/.config/nvim/templates/`.
 
+### Snippets
+
+`<leader>is` (Space, `i`, `s`) or `:Snippets` opens a Telescope picker listing
+the snippets in `nvim/.config/nvim/lua/config/snippets.lua` with a preview of
+the expanded text. Selecting one inserts the expanded text at the cursor (for
+example, selecting "Today's date" inserts today's date).
+
 ### Dependencies and updates
 
 - `:packupdate` — update/install `vim.pack` plugins from the lockfile
