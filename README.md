@@ -128,9 +128,10 @@ Transparency is reapplied on every `ColorScheme` event.
 - Starting Neovim without file arguments opens the custom dashboard in
   `lua/config/dashboard.lua` — pure Lua, no plugin/dependency. It lists your
   common Telescope/Yazi keymaps (`<leader>ff` Find Files, `<leader>fg` Live
-  Grep, `<leader>fb` Buffers, `<leader>fr` Recent Files, `<leader>fc` Config,
-  `<leader>e` Yazi, `<leader>q` Toggle Quickfix), and those same keymaps work
-  on the dashboard. Reopen it anytime with `:Dashboard`.
+  Grep, `<leader>fb` Buffers, `<leader>sc` Commands, `<leader>fr` Recent
+  Files, `<leader>fc` Config, `<leader>e` Yazi, `<leader>q` Toggle Quickfix),
+  and those same keymaps work on the dashboard. Reopen it anytime with
+  `:Dashboard`.
 - `nvim .` still uses the built-in netrw directory listing (banner hidden)
 - `<leader>-` (Space + `-`) — open Yazi in the current file's directory, or
   Neovim's current working directory when the buffer is unnamed
@@ -140,6 +141,11 @@ Transparency is reapplied on every `ColorScheme` event.
 
 ### Telescope and LSP keymaps
 
+- `<leader>sc` — search all Ex commands: built-in commands (`enew`, `edit`,
+  `vsplit`, ...) plus user/plugin commands, with `<CR>` to run the selected
+  command. (`:Telescope commands` stays stock and only shows user/plugin
+  commands, since `nvim_get_commands()` omits built-ins.)
+- `<leader>sk` — search keymaps (including custom ones and their descriptions)
 - `<leader>gs` — git status changes with a right-side diff preview
 - `<leader>fs` — document symbols for the current buffer
 - `<leader>fS` — workspace/project symbols

@@ -31,6 +31,14 @@ local items = {
   { key = "<leader>fg", icon = " ", desc = "Live Grep", action = telescope_builtin("live_grep") },
   { key = "<leader>fb", icon = " ", desc = "Buffers", action = telescope_builtin("buffers") },
   {
+    key = "<leader>sc",
+    icon = " ",
+    desc = "Commands",
+    action = function()
+      require("config.pickers").commands()
+    end,
+  },
+  {
     key = "<leader>fr",
     icon = " ",
     desc = "Recent Files",

@@ -69,6 +69,7 @@ map("n", "<leader>sh", builtin().help_tags, { desc = "Help Pages" })
 map("n", "<leader>sk", builtin().keymaps, { desc = "Key Maps" })
 map("n", "<leader>sw", builtin().grep_string, { desc = "Grep Word" })
 map("n", "<leader>sr", builtin().resume, { desc = "Resume Search" })
+map("n", "<leader>sc", pickers.commands, { desc = "Commands (built-in + custom)" })
 map("n", "<leader>st", "<cmd>TodoTelescope<cr>", { desc = "Todo Comments" })
 
 -- Yazi file manager
