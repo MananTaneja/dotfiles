@@ -1,0 +1,126 @@
+/*
+ * Code highlighting for markdown-preview.nvim, tuned to Vesper's syntax
+ * palette: rose keywords, peach functions, tan constants, sage strings,
+ * lavender built-ins, and muted gray comments.
+ */
+
+:root {
+  --hljs-keyword: #b3415c;
+  --hljs-title: #a85a1f;
+  --hljs-constant: #8a5a2b;
+  --hljs-string: #3f7a62;
+  --hljs-builtin: #6b5a9e;
+  --hljs-comment: #8a857c;
+  --hljs-tag: #9c3f75;
+  --hljs-bullet: #b45309;
+  --hljs-addition: #2f6f52;
+  --hljs-addition-bg: #e7f2ea;
+  --hljs-deletion: #b3415c;
+  --hljs-deletion-bg: #f9e9e9;
+}
+
+.dark {
+  --hljs-keyword: #f591b2;
+  --hljs-title: #ffc799;
+  --hljs-constant: #e6b99d;
+  --hljs-string: #90b99f;
+  --hljs-builtin: #aca1cf;
+  --hljs-comment: #7e7e7e;
+  --hljs-tag: #e29eca;
+  --hljs-bullet: #ffc799;
+  --hljs-addition: #99ffe4;
+  --hljs-addition-bg: rgb(144 185 159 / 0.15);
+  --hljs-deletion: #f5a191;
+  --hljs-deletion-bg: rgb(245 161 145 / 0.15);
+}
+
+.hljs {
+  display: block;
+  overflow-x: auto;
+  color: var(--card-foreground);
+}
+
+.hljs-doctag,
+.hljs-keyword,
+.hljs-meta .hljs-keyword,
+.hljs-template-tag,
+.hljs-template-variable,
+.hljs-type,
+.hljs-variable.language_ {
+  color: var(--hljs-keyword);
+}
+
+.hljs-title,
+.hljs-title.class_,
+.hljs-title.class_.inherited__,
+.hljs-title.function_ {
+  color: var(--hljs-title);
+}
+
+.hljs-attr,
+.hljs-attribute,
+.hljs-literal,
+.hljs-meta,
+.hljs-number,
+.hljs-operator,
+.hljs-selector-attr,
+.hljs-selector-class,
+.hljs-selector-id,
+.hljs-variable {
+  color: var(--hljs-constant);
+}
+
+.hljs-meta .hljs-string,
+.hljs-regexp,
+.hljs-string {
+  color: var(--hljs-string);
+}
+
+.hljs-built_in,
+.hljs-symbol {
+  color: var(--hljs-builtin);
+}
+
+.hljs-code,
+.hljs-comment,
+.hljs-formula {
+  color: var(--hljs-comment);
+}
+
+.hljs-name,
+.hljs-quote,
+.hljs-selector-pseudo,
+.hljs-selector-tag {
+  color: var(--hljs-tag);
+}
+
+.hljs-subst {
+  color: var(--card-foreground);
+}
+
+.hljs-section {
+  color: var(--hljs-constant);
+  font-weight: 600;
+}
+
+.hljs-bullet {
+  color: var(--hljs-bullet);
+}
+
+.hljs-emphasis {
+  font-style: italic;
+}
+
+.hljs-strong {
+  font-weight: 600;
+}
+
+.hljs-addition {
+  color: var(--hljs-addition);
+  background-color: var(--hljs-addition-bg);
+}
+
+.hljs-deletion {
+  color: var(--hljs-deletion);
+  background-color: var(--hljs-deletion-bg);
+}

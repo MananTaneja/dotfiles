@@ -12,6 +12,7 @@ dotfiles/
 │   └── .config/nvim/
 │       ├── init.lua                              →  ~/.config/nvim/init.lua
 │       ├── lua/config/*.lua                      →  ~/.config/nvim/lua/config/
+│       ├── mkdp/*                                →  ~/.config/nvim/mkdp/
 │       ├── templates/*                           →  ~/.config/nvim/templates/
 │       └── nvim-pack-lock.json                   →  ~/.config/nvim/nvim-pack-lock.json
 ├── opencode/
@@ -171,6 +172,32 @@ inserts the chosen template below the cursor. Add new templates to
 the snippets in `nvim/.config/nvim/lua/config/snippets.lua` with a preview of
 the expanded text. Selecting one inserts the expanded text at the cursor (for
 example, selecting "Today's date" inserts today's date).
+
+### Markdown preview
+
+`<leader>cp` opens the current Markdown buffer in `markdown-preview.nvim` in
+the browser (run it again to stop), and `<leader>um` toggles the in-buffer
+`render-markdown` view. The HTML preview is customised in
+`nvim/.config/nvim/mkdp/` and wired up in `lua/config/plugins.lua`:
+
+- **Theme** — `mkdp/theme.css` starts from tweakcn's *Amber Minimal* shadcn
+  theme, warmed up to match Vesper: near-black surfaces and a peach accent.
+  The light theme is a warm paper palette with a darker amber for link
+  contrast. `theme = "dark"` pins the preview to dark; change it to `""` to
+  follow the system or use the sun/moon button in the page header to switch
+  for the session.
+- **Fonts** — prose uses **SN Pro** and code blocks/inline code use
+  **JetBrains Mono**, both picked up from the locally installed fonts by family
+  name (`--font-sans` / `--font-mono`). System fallbacks apply on machines
+  without them.
+- **Markdown styles** — `mkdp/markdown.css` replaces the built-in stylesheet
+  with SN Pro typography (tighter headings, softer links, full-width rounded
+  tables, tinted blockquotes/alerts, custom task checkboxes). The page column
+  scales from 820px on laptops up to 1440px on larger screens, with padding
+  and font size easing up to match.
+- **Code highlighting** — `mkdp/highlight.css` replaces the generic GitHub
+  highlight colors with a Vesper-toned palette (rose keywords, peach
+  functions, tan constants, sage strings, lavender built-ins).
 
 ### Dependencies and updates
 

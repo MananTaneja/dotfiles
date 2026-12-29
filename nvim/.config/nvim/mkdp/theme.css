@@ -1,0 +1,108 @@
+/*
+ * Markdown preview theme for markdown-preview.nvim.
+ *
+ * Based on tweakcn's "Amber Minimal" theme, warmed up to match Vesper
+ * (the Neovim / WezTerm colorscheme): near-black surfaces and a peach accent.
+ * Light mode uses a warm paper palette with a darker amber for link contrast.
+ *
+ * Fonts are installed locally and picked up by the browser by family name.
+ */
+
+:root {
+  color-scheme: light;
+
+  --radius: 0.5rem;
+
+  --background: #f6f4ef;
+  --foreground: #2b2925;
+  --card: #fffdf9;
+  --card-foreground: #2b2925;
+  --popover: #fffdf9;
+  --popover-foreground: #2b2925;
+
+  --primary: #b45309;
+  --primary-foreground: #fffdf9;
+
+  --secondary: #efebe2;
+  --secondary-foreground: #3b372f;
+
+  --muted: #f1eee6;
+  --muted-foreground: #6f6a60;
+
+  --accent: #f3e8d8;
+  --accent-foreground: #8a4a1a;
+
+  --destructive: #c2413b;
+  --destructive-foreground: #fffdf9;
+
+  --border: #e4dfd4;
+  --input: #e4dfd4;
+  --ring: #b45309;
+
+  --font-sans:
+    "SN Pro", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+
+  --shadow-sm:
+    0 1px 3px 0 hsl(30 10% 10% / 0.08), 0 1px 2px -1px hsl(30 10% 10% / 0.06);
+  --tracking-normal: 0em;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: #101010;
+  --foreground: #f2efe9;
+  --card: #1a1a19;
+  --card-foreground: #edeae3;
+  --popover: #1a1a19;
+  --popover-foreground: #edeae3;
+
+  --primary: #ffc799;
+  --primary-foreground: #1a120b;
+
+  --secondary: #262624;
+  --secondary-foreground: #edeae3;
+
+  --muted: #141413;
+  --muted-foreground: #a3a19b;
+
+  --accent: #2b231a;
+  --accent-foreground: #ffc799;
+
+  --destructive: #f591b2;
+  --destructive-foreground: #1a1010;
+
+  --border: #2e2d2a;
+  --input: #2e2d2a;
+  --ring: #ffc799;
+
+  --shadow-sm:
+    0 1px 3px 0 hsl(0 0% 0% / 0.35), 0 1px 2px -1px hsl(0 0% 0% / 0.3);
+}
+
+/* Page chrome: a comfortable column on laptops that grows with the viewport
+   on larger screens, plus breathing room for the filename header. */
+#page-ctn {
+  max-width: clamp(820px, 56vw, 1440px);
+}
+
+#page-header {
+  /* align the filename and theme toggle with the document text */
+  padding: 10px clamp(40px, 3.6vw, 72px);
+}
+
+#page-header h3 {
+  letter-spacing: -0.01em;
+}
+
+@media (max-width: 640px) {
+  #page-header {
+    padding: 10px 22px;
+  }
+}

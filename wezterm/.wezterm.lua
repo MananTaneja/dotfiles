@@ -108,7 +108,7 @@ config.window_decorations = "RESIZE"
 config.initial_rows = 48
 config.initial_cols = 150
 
-config.window_background_opacity = 0.85
+config.window_background_opacity = 0.90
 config.macos_window_background_blur = 20
 
 -- Key Bindings

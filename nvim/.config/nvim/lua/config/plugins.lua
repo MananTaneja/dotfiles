@@ -182,8 +182,14 @@ require("render-markdown").setup({
   checkbox = { enabled = true },
 })
 
--- Markdown preview
-vim.g.mkdp_filetypes = { "markdown" }
+-- Markdown preview: Vesper-toned Amber Minimal theme, SN Pro text and
+-- JetBrains Mono code. Styles live in ~/.config/nvim/mkdp/.
+require("markdown-preview").setup({
+  theme = "dark",
+  theme_css = vim.fn.expand("~/.config/nvim/mkdp/theme.css"),
+  markdown_css = vim.fn.expand("~/.config/nvim/mkdp/markdown.css"),
+  highlight_css = vim.fn.expand("~/.config/nvim/mkdp/highlight.css"),
+})
 local function toggle_markdown_preview()
   -- Stop only once the preview server is up and a browser client is connected;
   -- MarkdownPreviewStop blocks on an rpcrequest that can hang Neovim if the
