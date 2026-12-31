@@ -200,7 +200,9 @@ the browser (run it again to stop), and `<leader>um` toggles the in-buffer
   with SN Pro typography (tighter headings, softer links, full-width rounded
   tables, tinted blockquotes/alerts, custom task checkboxes). The page column
   scales from 820px on laptops up to 1440px on larger screens, with padding
-  and font size easing up to match.
+  and font size easing up to match. Markdown buffers use 4-space indentation
+  (`ConfigMarkdownWrap` in `lua/config/options.lua`) so nested ordered lists
+  parse as sublists rather than flattening.
 - **Code highlighting** — `mkdp/highlight.css` replaces the generic GitHub
   highlight colors with a Vesper-toned palette (rose keywords, peach
   functions, tan constants, sage strings, lavender built-ins).

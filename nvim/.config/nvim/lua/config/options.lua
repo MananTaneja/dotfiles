@@ -27,13 +27,21 @@ opt.wrap = false
 opt.linebreak = true
 opt.smoothscroll = true
 
--- Wrap Markdown and plain-text buffers.
+-- Wrap Markdown and plain-text buffers. Markdown uses 4-space indentation
+-- (instead of the global 2) so nested lists stay nested in Markdown previews:
+-- CommonMark needs at least 3 spaces under "1. ", and 4 also covers "10. ".
 vim.api.nvim_create_autocmd("FileType", {
   group = vim.api.nvim_create_augroup("ConfigMarkdownWrap", { clear = true }),
   pattern = { "markdown", "text" },
   callback = function()
     vim.opt_local.wrap = true
     vim.opt_local.linebreak = true
+    if vim.bo.filetype == "markdown" then
+      vim.opt_local.expandtab = true
+      vim.opt_local.shiftwidth = 4
+      vim.opt_local.tabstop = 4
+      vim.opt_local.softtabstop = 4
+    end
   end,
 })
 
