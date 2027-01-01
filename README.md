@@ -104,8 +104,8 @@ Included plugins:
 - **File manager** — `yazi.nvim` (requires the `yazi` CLI, installed via
   Homebrew), opened manually via keymaps rather than as the default directory
   browser
-- **Dashboard** — custom zero-dependency Lua dashboard on startup (no file
-  arguments), implemented in `lua/config/dashboard.lua`
+- **Dashboard** — `snacks.nvim` dashboard on startup (no file arguments),
+  configured with custom shortcuts in `lua/config/dashboard.lua`
 - **Telescope** — `telescope.nvim`, `telescope-fzf-native.nvim`,
   `plenary.nvim`, keeping the ignore patterns for `node_modules/`,
   `%.cache/`, `vendor/`, `package%-lock%.json`, and `%.git/`
@@ -125,13 +125,13 @@ Transparency is reapplied on every `ColorScheme` event.
 
 ### Dashboard and file manager
 
-- Starting Neovim without file arguments opens the custom dashboard in
-  `lua/config/dashboard.lua` — pure Lua, no plugin/dependency. It lists your
-  common Telescope/Yazi keymaps (`<leader>ff` Find Files, `<leader>fg` Live
-  Grep, `<leader>fb` Buffers, `<leader>sc` Commands, `<leader>fr` Recent
-  Files, `<leader>fc` Config, `<leader>e` Yazi, `<leader>q` Toggle Quickfix),
-  and those same keymaps work on the dashboard. Reopen it anytime with
-  `:Dashboard`.
+- Starting Neovim without file arguments opens the `snacks.nvim` dashboard
+  configured in `lua/config/dashboard.lua`. It shows only your common
+  Telescope/Yazi shortcuts — `<leader>ff` Find Files, `<leader>fg` Live Grep,
+  `<leader>fb` Buffers, `<leader>sc` Commands, `<leader>fr` Recent Files,
+  `<leader>fc` Config, `<leader>e` Yazi, `<leader>q` Toggle Quickfix — and
+  those same keymaps work on the dashboard. Closing the last buffer returns to
+  the dashboard automatically; reopen it anytime with `:Dashboard`.
 - `nvim .` still uses the built-in netrw directory listing (banner hidden)
 - `<leader>-` (Space + `-`) — open Yazi in the current file's directory, or
   Neovim's current working directory when the buffer is unnamed

@@ -1,16 +1,3 @@
-local M = {}
-
-local ns = vim.api.nvim_create_namespace("config_dashboard")
-
-local HEADER = {
-  "███╗   ██╗███████╗ ██████╗ ██╗   ██╗██╗███╗   ███╗",
-  "████╗  ██║██╔════╝██╔═══██╗██║   ██║██║████╗ ████║",
-  "██╔██╗ ██║█████╗  ██║   ██║██║   ██║██║██╔████╔██║",
-  "██║╚██╗██║██╔══╝  ██║   ██║╚██╗ ██╔╝██║██║╚██╔╝██║",
-  "██║ ╚████║███████╗╚██████╔╝ ╚████╔╝ ██║██║ ╚═╝ ██║",
-  "╚═╝  ╚═══╝╚══════╝ ╚═════╝   ╚═══╝  ╚═╝╚═╝     ╚═╝",
-}
-
 local function telescope_builtin(name, opts)
   return function()
     require("telescope.builtin")[name](opts)
@@ -26,229 +13,119 @@ local function toggle_quickfix()
   end
 end
 
+local HEADER = {
+  "███╗   ██╗███████╗ ██████╗ ██╗   ██╗██╗███╗   ███╗",
+  "████╗  ██║██╔════╝██╔═══██╗██║   ██║██║████╗ ████║",
+  "██╔██╗ ██║█████╗  ██║   ██║██║   ██║██║██╔████╔██║",
+  "██║╚██╗██║██╔══╝  ██║   ██║╚██╗ ██╔╝██║██║╚██╔╝██║",
+  "██║ ╚████║███████╗╚██████╔╝ ╚████╔╝ ██║██║ ╚═╝ ██║",
+  "╚═╝  ╚═══╝╚══════╝ ╚═════╝   ╚═══╝  ╚═╝╚═╝     ╚═╝",
+}
+
 local items = {
-  { key = "<leader>ff", icon = " ", desc = "Find Files", action = telescope_builtin("find_files") },
-  { key = "<leader>fg", icon = " ", desc = "Live Grep", action = telescope_builtin("live_grep") },
-  { key = "<leader>fb", icon = " ", desc = "Buffers", action = telescope_builtin("buffers") },
+  { icon = " ", key = "<leader>ff", desc = "Find Files", action = telescope_builtin("find_files") },
+  { icon = " ", key = "<leader>fg", desc = "Live Grep", action = telescope_builtin("live_grep") },
+  { icon = " ", key = "<leader>fb", desc = "Buffers", action = telescope_builtin("buffers") },
   {
-    key = "<leader>sc",
     icon = " ",
+    key = "<leader>sc",
     desc = "Commands",
     action = function()
       require("config.pickers").commands()
     end,
   },
   {
-    key = "<leader>fr",
     icon = " ",
+    key = "<leader>fr",
     desc = "Recent Files",
     action = telescope_builtin("oldfiles", { only_cwd = true }),
   },
   {
-    key = "<leader>fc",
     icon = " ",
+    key = "<leader>fc",
     desc = "Config",
     action = telescope_builtin("find_files", { cwd = vim.fn.stdpath("config") }),
   },
   {
-    key = "<leader>e",
     icon = " ",
+    key = "<leader>e",
     desc = "Yazi",
     action = function()
       require("yazi").yazi(nil, vim.g.startup_cwd or vim.fn.getcwd())
     end,
   },
-  { key = "<leader>q", icon = " ", desc = "Toggle Quickfix", action = toggle_quickfix },
+  { icon = " ", key = "<leader>q", desc = "Toggle Quickfix", action = toggle_quickfix },
 }
 
-local function setup_highlights()
-  vim.api.nvim_set_hl(0, "ConfigDashboardHeader", { link = "Title" })
-  vim.api.nvim_set_hl(0, "ConfigDashboardIcon", { link = "Special" })
-  vim.api.nvim_set_hl(0, "ConfigDashboardDesc", { link = "Normal" })
-  vim.api.nvim_set_hl(0, "ConfigDashboardKey", { link = "Number" })
-end
-
-local function render(buf)
-  local width = vim.o.columns
-  local height = math.max(1, vim.o.lines - vim.o.cmdheight)
-  local block_width = 48
-
-  local header_lines = {}
-  local header_width = vim.fn.strdisplaywidth(HEADER[1])
-  local header_pad = math.max(0, math.floor((width - header_width) / 2))
-  for _, line in ipairs(HEADER) do
-    table.insert(header_lines, {
-      text = string.rep(" ", header_pad) .. line,
-      highlights = { { 0, -1, "ConfigDashboardHeader" } },
-    })
-  end
-
-  local menu_lines = {}
-  local menu_pad = math.max(0, math.floor((width - block_width) / 2))
-  for _, item in ipairs(items) do
-    local left = "  " .. item.icon .. "  " .. item.desc
-    local right = item.key
-    local gap = math.max(2, block_width - vim.fn.strdisplaywidth(left) - vim.fn.strdisplaywidth(right))
-    local text = string.rep(" ", menu_pad) .. left .. string.rep(" ", gap) .. right
-
-    local icon_start = menu_pad + 2
-    local icon_end = icon_start + #item.icon
-    local desc_start = menu_pad + #("  " .. item.icon .. "  ")
-    local desc_end = desc_start + #item.desc
-    local key_start = #text - #right
-    local key_end = #text
-
-    table.insert(menu_lines, {
-      text = text,
-      highlights = {
-        { icon_start, icon_end, "ConfigDashboardIcon" },
-        { desc_start, desc_end, "ConfigDashboardDesc" },
-        { key_start, key_end, "ConfigDashboardKey" },
-      },
-    })
-  end
-
-  local content_height = #header_lines + 2 + #menu_lines
-  local top_pad = math.max(1, math.floor((height - content_height) / 2))
-
-  local lines = {}
-  local highlights = {}
-  for _ = 1, top_pad do
-    table.insert(lines, "")
-  end
-  for _, entry in ipairs(header_lines) do
-    table.insert(lines, entry.text)
-    table.insert(highlights, { row = #lines - 1, segments = entry.highlights })
-  end
-  table.insert(lines, "")
-  table.insert(lines, "")
-  for _, entry in ipairs(menu_lines) do
-    table.insert(lines, entry.text)
-    table.insert(highlights, { row = #lines - 1, segments = entry.highlights })
-  end
-  for _ = 1, math.max(0, height - #lines) do
-    table.insert(lines, "")
-  end
-
-  vim.bo[buf].modifiable = true
-  vim.api.nvim_buf_set_lines(buf, 0, -1, false, lines)
-  vim.bo[buf].modifiable = false
-
-  vim.api.nvim_buf_clear_namespace(buf, ns, 0, -1)
-  for _, entry in ipairs(highlights) do
-    for _, segment in ipairs(entry.segments) do
-      local start_col, end_col, group = segment[1], segment[2], segment[3]
-      local line = lines[entry.row + 1] or ""
-      if end_col == -1 then
-        end_col = #line
-      end
-      if end_col > start_col then
-        vim.api.nvim_buf_set_extmark(buf, ns, entry.row, start_col, {
-          end_row = entry.row,
-          end_col = end_col,
-          hl_group = group,
-        })
-      end
-    end
-  end
-end
-
-function M.open()
-  setup_highlights()
-
-  local buf = vim.api.nvim_create_buf(false, true)
-  vim.bo[buf].bufhidden = "wipe"
-  vim.bo[buf].buflisted = false
-  vim.bo[buf].swapfile = false
-  vim.bo[buf].filetype = "config_dashboard"
-
-  local win = vim.api.nvim_get_current_win()
-  vim.api.nvim_win_set_buf(win, buf)
-
-  local saved = {
-    number = vim.wo[win].number,
-    relativenumber = vim.wo[win].relativenumber,
-    signcolumn = vim.wo[win].signcolumn,
-    foldcolumn = vim.wo[win].foldcolumn,
-    cursorline = vim.wo[win].cursorline,
-    colorcolumn = vim.wo[win].colorcolumn,
-    list = vim.wo[win].list,
-    wrap = vim.wo[win].wrap,
-    statuscolumn = vim.wo[win].statuscolumn,
-    statusline = vim.wo[win].statusline,
-  }
-  local saved_laststatus = vim.o.laststatus
-  local saved_ruler = vim.o.ruler
-
-  vim.wo[win].number = false
-  vim.wo[win].relativenumber = false
-  vim.wo[win].signcolumn = "no"
-  vim.wo[win].foldcolumn = "0"
-  vim.wo[win].cursorline = false
-  vim.wo[win].colorcolumn = ""
-  vim.wo[win].list = false
-  vim.wo[win].wrap = false
-  vim.wo[win].statuscolumn = ""
-  vim.wo[win].statusline = " "
-  vim.o.laststatus = 0
-  vim.o.ruler = false
-
-  render(buf)
-
-  for _, item in ipairs(items) do
-    vim.keymap.set("n", item.key, item.action, {
-      buffer = buf,
-      nowait = true,
-      silent = true,
-      desc = "Dashboard: " .. item.desc,
-    })
-  end
-
-  local group = vim.api.nvim_create_augroup("ConfigDashboard", { clear = true })
-  vim.api.nvim_create_autocmd("VimResized", {
-    group = group,
-    callback = function()
-      if vim.api.nvim_buf_is_valid(buf) then
-        render(buf)
-      end
-    end,
-  })
-  vim.api.nvim_create_autocmd({ "BufWinLeave", "BufWipeout" }, {
-    group = group,
-    buffer = buf,
-    once = true,
-    callback = function()
-      vim.api.nvim_clear_autocmds({ group = group })
-      vim.o.laststatus = saved_laststatus
-      vim.o.ruler = saved_ruler
-      if vim.api.nvim_win_is_valid(win) then
-        for name, value in pairs(saved) do
-          vim.api.nvim_set_option_value(name, value, { win = win })
-        end
-      end
-    end,
-  })
-
-  vim.api.nvim_win_set_cursor(win, { 1, 0 })
-end
-
-vim.api.nvim_create_user_command("Dashboard", M.open, { desc = "Open dashboard" })
-
-vim.api.nvim_create_autocmd("VimEnter", {
-  group = vim.api.nvim_create_augroup("ConfigDashboardStart", { clear = true }),
-  callback = function()
-    if #vim.api.nvim_list_uis() == 0 then
-      return
-    end
-    if
-      vim.fn.argc() == 0
-      and vim.api.nvim_buf_get_name(0) == ""
-      and vim.bo.buftype == ""
-      and vim.api.nvim_buf_get_lines(0, 0, 1, false)[1] == ""
-    then
-      M.open()
-    end
-  end,
+require("snacks").setup({
+  dashboard = {
+    enabled = true,
+    width = 48,
+    preset = {
+      header = table.concat(HEADER, "\n"),
+      keys = items,
+    },
+    sections = {
+      { section = "header" },
+      { section = "keys", padding = 1 },
+    },
+  },
 })
 
-return M
+vim.api.nvim_create_user_command("Dashboard", function()
+  require("snacks.dashboard").open()
+end, { desc = "Open dashboard" })
+
+local function is_dashboard(buf)
+  return vim.api.nvim_buf_is_valid(buf)
+    and (vim.bo[buf].filetype == "snacks_dashboard" or vim.b[buf].snacks_main == true)
+end
+
+local function is_empty_unnamed(buf)
+  if not vim.api.nvim_buf_is_valid(buf) or not vim.api.nvim_buf_is_loaded(buf) then
+    return false
+  end
+  local bo = vim.bo[buf]
+  return bo.buftype == ""
+    and not bo.modified
+    and vim.api.nvim_buf_get_name(buf) == ""
+    and vim.api.nvim_buf_line_count(buf) <= 1
+    and (vim.api.nvim_buf_get_lines(buf, 0, 1, false)[1] or "") == ""
+end
+
+local function has_content_buffers()
+  for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+    if vim.api.nvim_buf_is_valid(buf) and vim.bo[buf].buflisted then
+      if not is_dashboard(buf) and not is_empty_unnamed(buf) then
+        return true
+      end
+    end
+  end
+  return false
+end
+
+vim.api.nvim_create_autocmd({ "BufDelete", "BufWipeout" }, {
+  group = vim.api.nvim_create_augroup("ConfigDashboardReturn", { clear = true }),
+  callback = function(ev)
+    if is_dashboard(ev.buf) or vim.v.dying ~= 0 then
+      return
+    end
+    vim.schedule(function()
+      if vim.v.dying ~= 0 or #vim.api.nvim_list_uis() == 0 then
+        return
+      end
+      if is_dashboard(vim.api.nvim_get_current_buf()) or has_content_buffers() then
+        return
+      end
+      local win = vim.api.nvim_get_current_win()
+      if vim.api.nvim_win_get_config(win).relative ~= "" then
+        return
+      end
+      local buf = vim.api.nvim_win_get_buf(win)
+      if not is_empty_unnamed(buf) then
+        return
+      end
+      require("snacks.dashboard").open({ buf = buf, win = win })
+    end)
+  end,
+})
